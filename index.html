@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="发给N10">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>发给女儿汉王 N10</title>
+<style>
+  :root {
+    --bg: #f4f4f2;
+    --card: #ffffff;
+    --ink: #111111;
+    --sub: #666666;
+    --line: #e2e2de;
+    --ok: #15803d;
+    --err: #b91c1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    padding: 16px 14px 48px;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .hdr h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+  .hdr-sub { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .link-btn {
+    background: none; border: 1px solid #ccc; border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; color: var(--sub); cursor: pointer;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  /* PIN Gate */
+  #pinGate { text-align: center; padding: 28px 18px; display: none; }
+  .pin-input {
+    width: 180px; text-align: center; font-size: 26px; font-weight: 800;
+    letter-spacing: 8px; padding: 10px; border: 2px solid var(--ink);
+    border-radius: 12px; margin: 14px 0; outline: none;
+  }
+  .primary-btn {
+    display: block; width: 100%; background: var(--ink); color: #fff;
+    border: none; border-radius: 12px; padding: 15px; font-size: 17px;
+    font-weight: 800; cursor: pointer;
+  }
+  .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Drop / Pick Zone */
+  .pick-zone {
+    border: 2px dashed #aaa;
+    border-radius: 14px;
+    padding: 26px 14px;
+    text-align: center;
+    cursor: pointer;
+    background: #fafaf8;
+    transition: border-color 0.15s;
+  }
+  .pick-zone.drag { border-color: var(--ink); background: #f0f0ec; }
+  .pick-icon { font-size: 36px; margin-bottom: 6px; }
+  .pick-title { font-size: 17px; font-weight: 800; }
+  .pick-hint { font-size: 12px; color: var(--sub); margin-top: 5px; }
+
+  /* Preview & E-Ink Filter Toolbar */
+  #previewArea { display: none; margin-top: 12px; }
+  .filter-bar {
+    display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .chip {
+    border: 1.5px solid #ccc; background: #fff; color: var(--ink);
+    border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .canvas-box {
+    background: #e8e8e5; border-radius: 10px; padding: 8px;
+    text-align: center; border: 1px solid var(--line);
+  }
+  canvas#previewCanvas {
+    max-width: 100%; max-height: 360px; border: 2px solid #222;
+    background: #fff; border-radius: 4px;
+  }
+  .meta-info { font-size: 12px; color: var(--sub); margin-top: 6px; }
+
+  /* Sender & Note */
+  .row-lbl { font-size: 13px; font-weight: 700; color: var(--sub); margin: 12px 0 6px; }
+  .sender-row, .quick-notes { display: flex; gap: 7px; flex-wrap: wrap; }
+  .note-input {
+    width: 100%; border: 1.5px solid #ccc; border-radius: 10px;
+    padding: 11px 12px; font-size: 15px; margin-top: 8px; outline: none;
+  }
+  .note-input:focus { border-color: var(--ink); }
+
+  /* Toast Banner */
+  .toast {
+    display: none; border-radius: 12px; padding: 12px 14px;
+    font-size: 14px; font-weight: 700; margin-bottom: 12px;
+  }
+  .toast.ok { display: block; background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
+  .toast.err { display: block; background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
+
+  /* History List */
+  .hist-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .hist-title { font-size: 15px; font-weight: 800; }
+  .hist-item {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .hist-item:last-child { border-bottom: none; }
+  .hist-thumb {
+    width: 54px; height: 54px; object-fit: cover; border-radius: 8px;
+    border: 1px solid #ccc; background: #f5f5f5; flex-shrink: 0;
+  }
+  .hist-body { flex: 1; min-width: 0; }
+  .hist-note { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hist-time { font-size: 12px; color: var(--sub); margin-top: 3px; }
+  .del-btn {
+    border: 1px solid #fca5a5; background: #fff5f5; color: var(--err);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1>📬 发给女儿汉王 N10</h1>
+      <div class="hdr-sub">发送后约 1 分钟内自动在女儿书桌 N10 全屏弹出</div>
+    </div>
+    <button class="link-btn" id="btnLock" onclick="resetPin()" style="display:none;">改口令</button>
+  </div>
+
+  <div id="toastBox" class="toast"></div>
+
+  <!-- PIN Gate -->
+  <div id="pinGate" class="card">
+    <div style="font-size:18px;font-weight:800;">请输入家庭投递口令</div>
+    <div style="font-size:13px;color:#666;margin-top:4px;">首次输入后本机自动记住，下次打开直接发图</div>
+    <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="12" placeholder="••••" />
+    <button class="primary-btn" onclick="saveAndVerifyPin()">确认进入</button>
+  </div>
+
+  <!-- Main Uploader -->
+  <div id="mainApp" style="display:none;">
+    <div class="card">
+      <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+      <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <div class="pick-icon">📷</div>
+        <div class="pick-title">点击选老师发的照片 / 直接拍照</div>
+        <div class="pick-hint">电脑端支持微信复制图片后直接按 Cmd+V 粘贴，或拖拽图片进来</div>
+      </div>
+
+      <div id="previewArea">
+        <div class="row-lbl">墨水屏清晰度预处理（所见即 N10 显示效果）：</div>
+        <div class="filter-bar">
+          <button class="chip active" id="flt-doc" onclick="setFilter('doc')">📄 文档漂白增强</button>
+          <button class="chip" id="flt-gray" onclick="setFilter('gray')">🖼️ 原图灰阶</button>
+          <button class="chip" id="flt-board" onclick="setFilter('board')">⬛ 黑板反色</button>
+          <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
+        </div>
+        <div class="canvas-box">
+          <canvas id="previewCanvas"></canvas>
+          <div class="meta-info" id="imgMeta"></div>
+        </div>
+      </div>
+
+      <div class="row-lbl">我是谁：</div>
+      <div class="sender-row">
+        <button class="chip active" id="snd-dad" onclick="setSender('爸爸')">👨 爸爸</button>
+        <button class="chip" id="snd-mom" onclick="setSender('妈妈')">👩 妈妈</button>
+        <button class="chip" id="snd-tch" onclick="setSender('老师通知')">🏫 老师通知</button>
+      </div>
+
+      <div class="row-lbl">顺手带句叮嘱（选填，会显示在照片顶部）：</div>
+      <div class="quick-notes">
+        <button class="chip" onclick="fillNote('老师刚发的今晚作业')">今晚作业</button>
+        <button class="chip" onclick="fillNote('今晚听写 / 背诵范围')">听写/背诵</button>
+        <button class="chip" onclick="fillNote('看看这道错题讲解，订正在本子上')">订正错题</button>
+        <button class="chip" onclick="fillNote('明天学校需要准备的物品')">明日准备</button>
+      </div>
+      <input type="text" id="noteInput" class="note-input" maxlength="100" placeholder="可输入一句话留言（不填也可以直接发）..." />
+
+      <button class="primary-btn" id="sendBtn" style="margin-top:14px;" disabled onclick="sendPhoto()">🚀 发送到女儿汉王 N10</button>
+    </div>
+
+    <div class="card">
+      <div class="hist-hdr">
+        <span class="hist-title">📂 N10 收件箱里的照片</span>
+        <button class="link-btn" onclick="loadHistory()">刷新列表</button>
+      </div>
+      <div id="histList" style="font-size:13px;color:#666;">加载中...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var API_URL = "https://ifqjjvrkiurmbvojzahv.supabase.co/functions/v1/n10-inbox";
+var curPin = localStorage.getItem("n10_sender_pin") || "";
+var curSender = localStorage.getItem("n10_sender_role") || "爸爸";
+var rawImg = null;
+var rotDeg = 0;
+var filterMode = "doc"; // 'doc' | 'gray' | 'board'
+
+function showToast(msg, isErr) {
+  var box = document.getElementById("toastBox");
+  box.textContent = msg;
+  box.className = "toast " + (isErr ? "err" : "ok");
+  setTimeout(function() { box.className = "toast"; }, 5000);
+}
+
+function initAuth() {
+  setSender(curSender);
+  if (!curPin) {
+    document.getElementById("pinGate").style.display = "block";
+    document.getElementById("mainApp").style.display = "none";
+    document.getElementById("btnLock").style.display = "none";
+  } else {
+    document.getElementById("pinGate").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+    document.getElementById("btnLock").style.display = "inline-block";
+    loadHistory();
+  }
+}
+
+async function saveAndVerifyPin() {
+  var p = document.getElementById("pinInput").value.trim();
+  if (!p) return;
+  try {
+    var r = await fetch(API_URL + "?limit=5", { headers: { "x-n10-pin": p } });
+    var data = await r.json();
+    if (!r.ok || !data.ok) {
+      showToast(data.error || "口令错误，请重试", true);
+      return;
+    }
+    curPin = p;
+    localStorage.setItem("n10_sender_pin", p);
+    initAuth();
+  } catch (e) {
+    showToast("网络连接失败：" + e.message, true);
+  }
+}
+
+function resetPin() {
+  localStorage.removeItem("n10_sender_pin");
+  curPin = "";
+  document.getElementById("pinInput").value = "";
+  initAuth();
+}
+
+function setSender(role) {
+  curSender = role;
+  localStorage.setItem("n10_sender_role", role);
+  document.getElementById("snd-dad").className = "chip" + (role === "爸爸" ? " active" : "");
+  document.getElementById("snd-mom").className = "chip" + (role === "妈妈" ? " active" : "");
+  document.getElementById("snd-tch").className = "chip" + (role === "老师通知" ? " active" : "");
+}
+
+function fillNote(txt) {
+  document.getElementById("noteInput").value = txt;
+}
+
+function handleFileSelect(ev) {
+  var f = ev.target.files && ev.target.files[0];
+  if (f) loadImageFile(f);
+}
+
+function loadImageFile(file) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      rawImg = img;
+      rotDeg = 0;
+      document.getElementById("previewArea").style.display = "block";
+      document.getElementById("sendBtn").disabled = false;
+      renderPreview();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// Clipboard paste & Drag-drop for Mac WeChat!
+window.addEventListener("paste", function(e) {
+  var items = (e.clipboardData || window.clipboardData).items;
+  if (!items) return;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf("image") !== -1) {
+      loadImageFile(items[i].getAsFile());
+      showToast("已从剪贴板粘贴图片！");
+      break;
+    }
+  }
+});
+
+var dz = document.getElementById("dropZone");
+dz.addEventListener("dragover", function(e) { e.preventDefault(); dz.classList.add("drag"); });
+dz.addEventListener("dragleave", function() { dz.classList.remove("drag"); });
+dz.addEventListener("drop", function(e) {
+  e.preventDefault();
+  dz.classList.remove("drag");
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    loadImageFile(e.dataTransfer.files[0]);
+  }
+});
+
+function setFilter(mode) {
+  filterMode = mode;
+  document.getElementById("flt-doc").className = "chip" + (mode === "doc" ? " active" : "");
+  document.getElementById("flt-gray").className = "chip" + (mode === "gray" ? " active" : "");
+  document.getElementById("flt-board").className = "chip" + (mode === "board" ? " active" : "");
+  renderPreview();
+}
+
+function rotateImg() {
+  rotDeg = (rotDeg + 90) % 360;
+  renderPreview();
+}
+
+function renderPreview() {
+  if (!rawImg) return;
+  var MAX_SIDE = 1560;
+  var sw = rawImg.width, sh = rawImg.height;
+  var scale = Math.min(1, MAX_SIDE / Math.max(sw, sh));
+  var dw = Math.round(sw * scale), dh = Math.round(sh * scale);
+
+  var cvs = document.getElementById("previewCanvas");
+  var swap = (rotDeg === 90 || rotDeg === 270);
+  cvs.width = swap ? dh : dw;
+  cvs.height = swap ? dw : dh;
+
+  var ctx = cvs.getContext("2d");
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, cvs.width, cvs.height);
+  ctx.save();
+  ctx.translate(cvs.width / 2, cvs.height / 2);
+  ctx.rotate((rotDeg * Math.PI) / 180);
+  ctx.drawImage(rawImg, -dw / 2, -dh / 2, dw, dh);
+  ctx.restore();
+
+  var imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
+  var d = imgData.data;
+  var hist = new Uint32Array(256);
+  var totalPx = cvs.width * cvs.height;
+
+  for (var i = 0; i < d.length; i += 4) {
+    var lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+    d[i] = lum;
+    hist[lum]++;
+  }
+
+  if (filterMode === "gray") {
+    for (var j = 0; j < d.length; j += 4) {
+      var v = d[j];
+      d[j + 1] = v; d[j + 2] = v;
+    }
+  } else {
+    // Auto percentile levels stretch for crisp E-Ink document / blackboard rendering
+    var lowCut = totalPx * 0.03;
+    var highCut = totalPx * 0.86;
+    var pLow = 0, pHigh = 255, acc = 0;
+    for (var k = 0; k < 256; k++) {
+      acc += hist[k];
+      if (acc < lowCut) pLow = k;
+      if (acc < highCut) pHigh = k;
+    }
+    if (pHigh - pLow < 40) { pLow = 20; pHigh = 235; }
+
+    for (var m = 0; m < d.length; m += 4) {
+      var rawL = d[m];
+      if (filterMode === "board") rawL = 255 - rawL;
+      var norm;
+      if (filterMode === "board") {
+        // Recompute simple contrast stretch after inversion
+        norm = (rawL - (255 - pHigh)) / Math.max(40, pHigh - pLow);
+      } else {
+        norm = (rawL - pLow) / (pHigh - pLow);
+      }
+      if (norm < 0) norm = 0;
+      if (norm > 1) norm = 1;
+      // Push paper background to crisp white and ink to rich black
+      var out = norm > 0.88 ? 255 : Math.round(Math.pow(norm, 1.22) * 255);
+      d[m] = out; d[m + 1] = out; d[m + 2] = out;
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  document.getElementById("imgMeta").textContent = "已优化为汉王 N10 墨水屏尺寸：" + cvs.width + " × " + cvs.height;
+}
+
+async function sendPhoto() {
+  if (!rawImg || !curPin) return;
+  var btn = document.getElementById("sendBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ 正在投递到云端信箱...";
+
+  try {
+    var cvs = document.getElementById("previewCanvas");
+    var dataUrl = cvs.toDataURL("image/jpeg", 0.84);
+    var note = document.getElementById("noteInput").value.trim();
+
+    var resp = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-n10-pin": curPin
+      },
+      body: JSON.stringify({
+        image_base64: dataUrl,
+        mime_type: "image/jpeg",
+        note: note,
+        sender: curSender,
+        width: cvs.width,
+        height: cvs.height
+      })
+    });
+    var res = await resp.json();
+    if (!resp.ok || !res.ok) {
+      if (resp.status === 401) resetPin();
+      throw new Error(res.error || "发送失败");
+    }
+
+    showToast("✅ 投递成功！女儿书桌上的汉王 N10 将在 1 分钟内自动弹出显示！");
+    document.getElementById("noteInput").value = "";
+    document.getElementById("fileInput").value = "";
+    document.getElementById("previewArea").style.display = "none";
+    rawImg = null;
+    btn.textContent = "🚀 发送到女儿汉王 N10";
+    loadHistory();
+  } catch (e) {
+    showToast("发送失败：" + e.message, true);
+    btn.disabled = false;
+    btn.textContent = "🚀 发送到女儿汉王 N10";
+  }
+}
+
+function fmtTime(iso) {
+  var d = new Date(iso);
+  var pad = function(n) { return n < 10 ? "0" + n : "" + n; };
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+async function loadHistory() {
+  if (!curPin) return;
+  var box = document.getElementById("histList");
+  try {
+    var r = await fetch(API_URL + "?limit=12", { headers: { "x-n10-pin": curPin } });
+    var data = await r.json();
+    if (r.status === 401) { resetPin(); return; }
+    if (!data.ok) throw new Error(data.error || "加载失败");
+    var list = data.messages || [];
+    if (list.length === 0) {
+      box.innerHTML = "<div style='padding:10px 0;color:#888;'>目前还没有发送过图片，发一张试试吧！</div>";
+      return;
+    }
+    box.innerHTML = "";
+    list.forEach(function(m) {
+      var row = document.createElement("div");
+      row.className = "hist-item";
+      row.innerHTML =
+        "<img class='hist-thumb' src='" + m.image_url + "' alt='thumb' />" +
+        "<div class='hist-body'>" +
+          "<div class='hist-note'>" + (m.note ? m.note : "（无文字附言）") + "</div>" +
+          "<div class='hist-time'>[" + m.sender + "] · " + fmtTime(m.created_at) + "</div>" +
+        "</div>";
+      var del = document.createElement("button");
+      del.className = "del-btn";
+      del.textContent = "撤回";
+      del.onclick = function() { deleteMsg(m.id); };
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  } catch (e) {
+    box.textContent = "读取列表失败：" + e.message;
+  }
+}
+
+async function deleteMsg(id) {
+  if (!confirm("确定从女儿 N10 收件箱里撤回删除这张图片吗？")) return;
+  try {
+    var r = await fetch(API_URL + "?id=" + id, {
+      method: "DELETE",
+      headers: { "x-n10-pin": curPin }
+    });
+    var data = await r.json();
+    if (data.ok) {
+      showToast("已撤回删除");
+      loadHistory();
+    }
+  } catch (e) {
+    showToast("删除失败：" + e.message, true);
+  }
+}
+
+document.getElementById("pinInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") saveAndVerifyPin();
+});
+
+initAuth();
+</script>
+</body>
+</html>
