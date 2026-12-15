@@ -664,7 +664,7 @@
 var API_URL = "https://ifqjjvrkiurmbvojzahv.supabase.co/functions/v1/n10-inbox";
 var curPin = localStorage.getItem("n10_sender_pin") || "";
 var curRole = localStorage.getItem("n10_sender_role") || "爸爸";
-var QUICK_CITIES = ["北京","上海","深圳","广州","杭州","南京","苏州","成都","武汉","西安","重庆","天津","长沙","郑州","青岛","厦门"];
+var QUICK_CITIES = ["合肥","北京","上海","深圳","广州","杭州","南京","苏州","成都","武汉","西安","重庆","天津","长沙","郑州","青岛"];
 
 function pad(n) { return n < 10 ? "0" + n : "" + n; }
 function fmtYMD(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -1030,7 +1030,7 @@ function renderDayTasks() {
 
   document.getElementById("dayStatStrip").innerHTML =
     '<span class="stat-pill">▲ 修行进度：' + doneCnt + ' / ' + list.length + '</span>' +
-    '<span class="stat-pill">🪈 当日专注：' + fmtDur(dayTotalSec) + '</span>';
+    '<span class="stat-pill">⏱ 当日专注：' + fmtDur(dayTotalSec) + '</span>';
 
   var box = document.getElementById("dayTaskList");
   if (list.length === 0) {
