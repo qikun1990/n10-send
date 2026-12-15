@@ -6,209 +6,450 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="发给N10">
+<meta name="apple-mobile-web-app-title" content="伊苒小计划">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>发给女儿汉王 N10</title>
+<title>伊苒小计划 · 家长管家</title>
 <style>
   :root {
-    --bg: #f4f4f2;
+    --bg: #f4f4f1;
     --card: #ffffff;
     --ink: #111111;
     --sub: #666666;
-    --line: #e2e2de;
+    --line: #e2e2dc;
+    --accent: #111111;
     --ok: #15803d;
+    --ok-bg: #dcfce7;
     --err: #b91c1c;
+    --err-bg: #fee2e2;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
-    padding: 16px 14px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    padding: 14px 12px 56px;
+    line-height: 1.45;
   }
-  .wrap { max-width: 520px; margin: 0 auto; }
+  button, input, select { font-family: inherit; outline: none; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
   .hdr {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
   }
-  .hdr h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+  .hdr h1 { font-size: 21px; font-weight: 900; letter-spacing: -0.3px; }
   .hdr-sub { font-size: 12px; color: var(--sub); margin-top: 2px; }
-  .link-btn {
-    background: none; border: 1px solid #ccc; border-radius: 8px;
-    padding: 5px 10px; font-size: 12px; color: var(--sub); cursor: pointer;
+  .hdr-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .btn-sm {
+    border: 1.5px solid #ccc; background: #fff; color: var(--ink);
+    border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
+  .btn-sm.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-sm.danger { border-color: #fca5a5; color: var(--err); background: #fff5f5; }
+
+  /* Main Navigation Tabs */
+  .nav-bar {
+    display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto;
+    background: #e7e7e2; padding: 5px; border-radius: 13px;
+  }
+  .nav-tab {
+    flex: 1; text-align: center; border: none; background: transparent;
+    color: #444; padding: 9px 10px; border-radius: 9px;
+    font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .nav-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
   .card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    border: 1px solid var(--line);
+    background: var(--card); border-radius: 16px; padding: 16px;
+    border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     margin-bottom: 14px;
   }
+  .sec-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .sec-title { font-size: 16px; font-weight: 800; }
+
+  /* Toast */
+  .toast {
+    display: none; border-radius: 12px; padding: 11px 14px;
+    font-size: 14px; font-weight: 700; margin-bottom: 12px;
+  }
+  .toast.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .toast.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+
   /* PIN Gate */
-  #pinGate { text-align: center; padding: 28px 18px; display: none; }
+  #pinGate { max-width: 420px; margin: 36px auto; text-align: center; padding: 28px 20px; display: none; }
   .pin-input {
     width: 180px; text-align: center; font-size: 26px; font-weight: 800;
     letter-spacing: 8px; padding: 10px; border: 2px solid var(--ink);
-    border-radius: 12px; margin: 14px 0; outline: none;
+    border-radius: 12px; margin: 16px 0;
   }
   .primary-btn {
     display: block; width: 100%; background: var(--ink); color: #fff;
-    border: none; border-radius: 12px; padding: 15px; font-size: 17px;
+    border: none; border-radius: 12px; padding: 13px; font-size: 16px;
     font-weight: 800; cursor: pointer;
   }
   .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Drop / Pick Zone */
-  .pick-zone {
-    border: 2px dashed #aaa;
-    border-radius: 14px;
-    padding: 26px 14px;
-    text-align: center;
-    cursor: pointer;
-    background: #fafaf8;
-    transition: border-color 0.15s;
-  }
-  .pick-zone.drag { border-color: var(--ink); background: #f0f0ec; }
-  .pick-icon { font-size: 36px; margin-bottom: 6px; }
-  .pick-title { font-size: 17px; font-weight: 800; }
-  .pick-hint { font-size: 12px; color: var(--sub); margin-top: 5px; }
+  /* Tab Panels */
+  .pane { display: none; }
+  .pane.active { display: block; }
 
-  /* Preview & E-Ink Filter Toolbar */
-  #previewArea { display: none; margin-top: 12px; }
-  .filter-bar {
-    display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
+  /* ===== TAB 0: Calendar + Tasks Split Grid ===== */
+  .cal-task-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
+  @media (min-width: 760px) {
+    .cal-task-grid {
+      grid-template-columns: 340px 1fr;
+      align-items: start;
+    }
+  }
+  .cal-nav {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+  }
+  .cal-month-lbl { font-size: 16px; font-weight: 800; cursor: pointer; }
+  table.cal-tbl { width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed; }
+  table.cal-tbl th { font-size: 12px; color: var(--sub); padding: 6px 0; font-weight: 700; }
+  table.cal-tbl td { padding: 3px 2px; }
+  .day-cell {
+    border-radius: 10px; padding: 7px 0 5px; cursor: pointer;
+    font-size: 14px; font-weight: 700; position: relative; border: 1.5px solid transparent;
+  }
+  .day-cell:hover { background: #f2f2ee; }
+  .day-cell.is-today { border-color: var(--ink); }
+  .day-cell.is-sel { background: var(--ink); color: #fff; }
+  .day-dot {
+    display: block; font-size: 10px; line-height: 1; margin-top: 2px; height: 10px;
+    color: var(--ok); font-weight: 900;
+  }
+  .day-cell.is-sel .day-dot { color: #86efac; }
+
+  /* Task Rows */
+  .stat-strip {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: #f4f4f0; border: 1px solid var(--line); border-radius: 9px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700;
+  }
+  .task-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 8px; border-bottom: 1px solid var(--line);
+  }
+  .task-item:last-child { border-bottom: none; }
+  .t-chk {
+    width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; cursor: pointer; flex-shrink: 0; background: #fff;
+  }
+  .task-item.done .t-chk { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .t-body { flex: 1; min-width: 0; cursor: pointer; }
+  .t-title { font-size: 15px; font-weight: 700; word-break: break-word; }
+  .task-item.done .t-title { text-decoration: line-through; color: #888; }
+  .t-meta { font-size: 11px; color: var(--sub); margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 5px;
+    font-size: 11px; font-weight: 700; background: #eee; color: #333;
+  }
+  .badge.once { background: #dbeafe; color: #1d4ed8; }
+  .badge.recur { background: #fef3c7; color: #b45309; }
+  .badge.done-who { background: #dcfce7; color: #15803d; }
+
+  /* Add/Edit Task Form Box */
+  .form-box {
+    background: #f8f8f5; border: 1.5px solid #d6d6d0; border-radius: 13px;
+    padding: 14px; margin-top: 12px;
+  }
+  .field-lbl { font-size: 12px; font-weight: 800; color: #444; margin: 10px 0 5px; }
+  .txt-in {
+    width: 100%; border: 1.5px solid #ccc; border-radius: 9px;
+    padding: 9px 11px; font-size: 15px; background: #fff;
+  }
+  .txt-in:focus { border-color: var(--ink); }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .chip {
     border: 1.5px solid #ccc; background: #fff; color: var(--ink);
-    border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700;
-    cursor: pointer;
+    border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ===== TAB 1: Photo Uploader ===== */
+  .pick-zone {
+    border: 2px dashed #aaa; border-radius: 14px; padding: 24px 14px;
+    text-align: center; cursor: pointer; background: #fafaf8;
+  }
+  .pick-zone.drag { border-color: var(--ink); background: #eeeeea; }
   .canvas-box {
     background: #e8e8e5; border-radius: 10px; padding: 8px;
-    text-align: center; border: 1px solid var(--line);
+    text-align: center; border: 1px solid var(--line); margin-top: 8px;
   }
-  canvas#previewCanvas {
-    max-width: 100%; max-height: 360px; border: 2px solid #222;
-    background: #fff; border-radius: 4px;
-  }
-  .meta-info { font-size: 12px; color: var(--sub); margin-top: 6px; }
-
-  /* Sender & Note */
-  .row-lbl { font-size: 13px; font-weight: 700; color: var(--sub); margin: 12px 0 6px; }
-  .sender-row, .quick-notes { display: flex; gap: 7px; flex-wrap: wrap; }
-  .note-input {
-    width: 100%; border: 1.5px solid #ccc; border-radius: 10px;
-    padding: 11px 12px; font-size: 15px; margin-top: 8px; outline: none;
-  }
-  .note-input:focus { border-color: var(--ink); }
-
-  /* Toast Banner */
-  .toast {
-    display: none; border-radius: 12px; padding: 12px 14px;
-    font-size: 14px; font-weight: 700; margin-bottom: 12px;
-  }
-  .toast.ok { display: block; background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
-  .toast.err { display: block; background: #fee2e2; color: var(--err); border: 1px solid #fca5a5; }
-
-  /* History List */
-  .hist-hdr {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px;
-  }
-  .hist-title { font-size: 15px; font-weight: 800; }
+  canvas#previewCanvas { max-width: 100%; max-height: 340px; border: 2px solid #222; background: #fff; }
   .hist-item {
     display: flex; align-items: center; gap: 11px;
     padding: 10px 0; border-bottom: 1px solid var(--line);
   }
-  .hist-item:last-child { border-bottom: none; }
   .hist-thumb {
-    width: 54px; height: 54px; object-fit: cover; border-radius: 8px;
+    width: 56px; height: 56px; object-fit: cover; border-radius: 8px;
     border: 1px solid #ccc; background: #f5f5f5; flex-shrink: 0;
   }
-  .hist-body { flex: 1; min-width: 0; }
-  .hist-note { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hist-time { font-size: 12px; color: var(--sub); margin-top: 3px; }
-  .del-btn {
-    border: 1px solid #fca5a5; background: #fff5f5; color: var(--err);
-    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+
+  /* ===== TAB 2: Timetable Editor ===== */
+  .tt-scroll { overflow-x: auto; margin-top: 10px; }
+  table.tt-tbl { width: 100%; border-collapse: collapse; text-align: center; min-width: 420px; }
+  table.tt-tbl th, table.tt-tbl td {
+    border: 1.5px solid #333; padding: 9px 4px; font-size: 14px; font-weight: 700;
   }
+  table.tt-tbl th { background: #111; color: #fff; cursor: pointer; }
+  table.tt-tbl td.row-hdr { background: #f0f0ec; font-weight: 800; cursor: pointer; width: 78px; }
+  table.tt-tbl td.tt-cell { cursor: pointer; background: #fff; }
+  table.tt-tbl td.tt-cell:hover { background: #f5f5f0; }
+
+  /* ===== TAB 3: Habits & Profile ===== */
+  .hab-card { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .hab-card:last-child { border-bottom: none; }
+  .hab-dots { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .h-dot {
+    width: 28px; height: 28px; border: 1.5px solid #444; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; cursor: pointer; background: #fff;
+  }
+  .h-dot.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div>
-      <h1>📬 发给女儿汉王 N10</h1>
-      <div class="hdr-sub">发送后约 1 分钟内自动在女儿书桌 N10 全屏弹出</div>
+      <h1>🌱 伊苒小计划 · 家长管家</h1>
+      <div class="hdr-sub" id="syncStatusText">齐伊苒的汉王 N10 学习日历 · 云端双向实时同步</div>
     </div>
-    <button class="link-btn" id="btnLock" onclick="resetPin()" style="display:none;">改口令</button>
+    <div class="hdr-actions" id="topActions" style="display:none;">
+      <select id="roleSelect" class="btn-sm" onchange="changeRole(this.value)">
+        <option value="爸爸">👨 爸爸</option>
+        <option value="妈妈">👩 妈妈</option>
+      </select>
+      <button class="btn-sm dark" id="btnRefresh" onclick="syncAll(true)">↻ 立即刷新</button>
+      <button class="btn-sm" onclick="resetPin()">锁屏/口令</button>
+    </div>
   </div>
 
   <div id="toastBox" class="toast"></div>
 
   <!-- PIN Gate -->
   <div id="pinGate" class="card">
-    <div style="font-size:18px;font-weight:800;">请输入家庭投递口令</div>
-    <div style="font-size:13px;color:#666;margin-top:4px;">首次输入后本机自动记住，下次打开直接发图</div>
+    <div style="font-size:19px;font-weight:900;">请输入家庭管理口令</div>
+    <div style="font-size:13px;color:#666;margin-top:5px;">首次输入后本机自动记住，支持管理齐伊苒的任务、课表、习惯与通知图片</div>
     <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="12" placeholder="••••" />
-    <button class="primary-btn" onclick="saveAndVerifyPin()">确认进入</button>
+    <button class="primary-btn" onclick="verifyAndEnter()">进入管理中心</button>
   </div>
 
-  <!-- Main Uploader -->
+  <!-- Authenticated App -->
   <div id="mainApp" style="display:none;">
-    <div class="card">
-      <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
-      <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-        <div class="pick-icon">📷</div>
-        <div class="pick-title">点击选老师发的照片 / 直接拍照</div>
-        <div class="pick-hint">电脑端支持微信复制图片后直接按 Cmd+V 粘贴，或拖拽图片进来</div>
-      </div>
-
-      <div id="previewArea">
-        <div class="row-lbl">墨水屏清晰度预处理（所见即 N10 显示效果）：</div>
-        <div class="filter-bar">
-          <button class="chip active" id="flt-doc" onclick="setFilter('doc')">📄 文档漂白增强</button>
-          <button class="chip" id="flt-gray" onclick="setFilter('gray')">🖼️ 原图灰阶</button>
-          <button class="chip" id="flt-board" onclick="setFilter('board')">⬛ 黑板反色</button>
-          <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
-        </div>
-        <div class="canvas-box">
-          <canvas id="previewCanvas"></canvas>
-          <div class="meta-info" id="imgMeta"></div>
-        </div>
-      </div>
-
-      <div class="row-lbl">我是谁：</div>
-      <div class="sender-row">
-        <button class="chip active" id="snd-dad" onclick="setSender('爸爸')">👨 爸爸</button>
-        <button class="chip" id="snd-mom" onclick="setSender('妈妈')">👩 妈妈</button>
-        <button class="chip" id="snd-tch" onclick="setSender('老师通知')">🏫 老师通知</button>
-      </div>
-
-      <div class="row-lbl">顺手带句叮嘱（选填，会显示在照片顶部）：</div>
-      <div class="quick-notes">
-        <button class="chip" onclick="fillNote('老师刚发的今晚作业')">今晚作业</button>
-        <button class="chip" onclick="fillNote('今晚听写 / 背诵范围')">听写/背诵</button>
-        <button class="chip" onclick="fillNote('看看这道错题讲解，订正在本子上')">订正错题</button>
-        <button class="chip" onclick="fillNote('明天学校需要准备的物品')">明日准备</button>
-      </div>
-      <input type="text" id="noteInput" class="note-input" maxlength="100" placeholder="可输入一句话留言（不填也可以直接发）..." />
-
-      <button class="primary-btn" id="sendBtn" style="margin-top:14px;" disabled onclick="sendPhoto()">🚀 发送到女儿汉王 N10</button>
+    <div class="nav-bar">
+      <button class="nav-tab active" onclick="switchPane(0)">📅 日历与任务</button>
+      <button class="nav-tab" onclick="switchPane(1)">📬 传照片通知</button>
+      <button class="nav-tab" onclick="switchPane(2)">📖 课表与科目</button>
+      <button class="nav-tab" onclick="switchPane(3)">🌟 习惯与设置</button>
     </div>
 
-    <div class="card">
-      <div class="hist-hdr">
-        <span class="hist-title">📂 N10 收件箱里的照片</span>
-        <button class="link-btn" onclick="loadHistory()">刷新列表</button>
+    <!-- PANE 0: Calendar & Task Management -->
+    <div class="pane active" id="pane-0">
+      <div class="cal-task-grid">
+        <!-- Left: Monthly Calendar -->
+        <div class="card">
+          <div class="cal-nav">
+            <button class="btn-sm" onclick="shiftMonth(-1)">◀</button>
+            <span class="cal-month-lbl" id="calTitle" onclick="jumpToday()">2026年 12月</span>
+            <button class="btn-sm" onclick="shiftMonth(1)">▶</button>
+          </div>
+          <table class="cal-tbl">
+            <thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead>
+            <tbody id="calBody"></tbody>
+          </table>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#666;">
+            <span>点任意过去/未来日期可查记录或提前排任务</span>
+            <button class="btn-sm" onclick="jumpToday()">回到今天</button>
+          </div>
+        </div>
+
+        <!-- Right: Selected Date Tasks -->
+        <div>
+          <div class="card">
+            <div class="sec-hdr">
+              <div>
+                <div class="sec-title" id="selDateTitle">今日任务</div>
+                <div style="font-size:12px;color:#666;margin-top:2px;" id="selDateSub">点击任务可切换完成状态</div>
+              </div>
+              <button class="btn-sm dark" onclick="openTaskEditor(null)">+ 新增任务</button>
+            </div>
+
+            <div class="stat-strip" id="dayStatStrip"></div>
+            <div id="dayTaskList"></div>
+
+            <!-- Add / Edit Task Form -->
+            <div class="form-box" id="taskFormBox" style="display:none;">
+              <div style="font-size:15px;font-weight:800;margin-bottom:6px;" id="taskFormTitle">新增学习任务</div>
+              <input type="text" id="tfTitle" class="txt-in" placeholder="例如：背诵语文第6课古诗 / 周六钢琴练习" />
+
+              <div class="field-lbl">任务类型：</div>
+              <div class="chip-row">
+                <button class="chip active" id="tfTypeOnce" onclick="setTaskFormType('once')">📌 一次性任务（指定日期）</button>
+                <button class="chip" id="tfTypeRecur" onclick="setTaskFormType('recurring')">🔁 周期性任务（按周重复）</button>
+              </div>
+
+              <div id="tfOnceArea">
+                <div class="field-lbl">执行日期（可自由选今天、未来或过去日期）：</div>
+                <input type="date" id="tfDate" class="txt-in" />
+              </div>
+
+              <div id="tfRecurArea" style="display:none;">
+                <div class="field-lbl">重复周期快捷选择：</div>
+                <div class="chip-row" style="margin-bottom:8px;">
+                  <button class="chip" onclick="setRecurPreset([1,2,3,4,5,6,7])">每天</button>
+                  <button class="chip" onclick="setRecurPreset([1,2,3,4,5])">周一至周五</button>
+                  <button class="chip" onclick="setRecurPreset([6,7])">周末</button>
+                </div>
+                <div class="field-lbl">或点选具体星期几（可多选）：</div>
+                <div class="chip-row" id="tfWeekChips"></div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                <button class="btn-sm" onclick="closeTaskEditor()">取消</button>
+                <button class="btn-sm dark" onclick="saveTaskForm()">保存并同步到 N10</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Recurring Tasks Overview -->
+          <div class="card">
+            <div class="sec-hdr" style="margin-bottom:6px;">
+              <span class="sec-title" style="font-size:14px;">🔁 当前全部周期性任务总览</span>
+              <span style="font-size:12px;color:#666;" id="recurCountLbl"></span>
+            </div>
+            <div id="allRecurList"></div>
+          </div>
+        </div>
       </div>
-      <div id="histList" style="font-size:13px;color:#666;">加载中...</div>
+    </div>
+
+    <!-- PANE 1: Teacher Photo Notification -->
+    <div class="pane" id="pane-1">
+      <div class="card">
+        <div class="sec-hdr">
+          <span class="sec-title">📷 投递老师通知/作业图片到齐伊苒 N10</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+        <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+          <div style="font-size:34px;margin-bottom:4px;">📷</div>
+          <div style="font-size:16px;font-weight:800;">点击选照片 / 直接拍照</div>
+          <div style="font-size:12px;color:#666;margin-top:4px;">电脑端支持微信复制图片后直接按 Cmd+V 粘贴，或拖拽进来</div>
+        </div>
+
+        <div id="previewArea" style="display:none;margin-top:12px;">
+          <div class="field-lbl">墨水屏清晰度增强（齐伊苒可在 N10 上直接对图片手写涂鸦批注）：</div>
+          <div class="chip-row">
+            <button class="chip active" id="flt-doc" onclick="setFilter('doc')">📄 文档漂白增强</button>
+            <button class="chip" id="flt-gray" onclick="setFilter('gray')">🖼️ 原图灰阶</button>
+            <button class="chip" id="flt-board" onclick="setFilter('board')">⬛ 黑板反色</button>
+            <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
+          </div>
+          <div class="canvas-box">
+            <canvas id="previewCanvas"></canvas>
+            <div style="font-size:12px;color:#666;margin-top:5px;" id="imgMeta"></div>
+          </div>
+        </div>
+
+        <div class="field-lbl">附带一句叮嘱（选填，显示在 N10 弹窗顶部）：</div>
+        <div class="chip-row" style="margin-bottom:7px;">
+          <button class="chip" onclick="fillNote('老师刚发的今晚作业')">今晚作业</button>
+          <button class="chip" onclick="fillNote('今晚听写 / 背诵范围')">听写/背诵</button>
+          <button class="chip" onclick="fillNote('看看这道错题，可以直接拿笔在图上批注')">错题批注</button>
+          <button class="chip" onclick="fillNote('明天学校需要准备的物品')">明日准备</button>
+        </div>
+        <input type="text" id="noteInput" class="txt-in" maxlength="100" placeholder="给伊苒留句话（不填也可直接发送）..." />
+        <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">🚀 发送到齐伊苒的 N10（约1分钟自动弹出）</button>
+      </div>
+
+      <div class="card">
+        <div class="sec-hdr">
+          <span class="sec-title">📂 N10 通知收件箱历史图片</span>
+          <button class="btn-sm" onclick="syncAll(true)">刷新</button>
+        </div>
+        <div id="histList" style="font-size:13px;color:#666;">暂无图片</div>
+      </div>
+    </div>
+
+    <!-- PANE 2: Timetable & Subject Management -->
+    <div class="pane" id="pane-2">
+      <div class="card">
+        <div class="sec-hdr">
+          <div>
+            <div class="sec-title">🎨 科目库管理</div>
+            <div style="font-size:12px;color:#666;">先点选下方一个科目，再点击课表格子即可填入；也可随时新增、改名或删除科目</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm dark" onclick="addSubject()">+ 新增科目</button>
+            <button class="btn-sm" onclick="renameSubject()">✎ 修改选中科目</button>
+            <button class="btn-sm danger" onclick="deleteSubject()">🗑 删除选中科目</button>
+          </div>
+        </div>
+        <div class="chip-row" id="subjChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-hdr">
+          <div>
+            <div class="sec-title">📖 齐伊苒的课程表（支持增删行列）</div>
+            <div style="font-size:12px;color:#666;">提示：点击表头的“周一”或左侧的“第1节”可直接修改行列名称</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm" onclick="addTtRow()">+ 加一行(节次)</button>
+            <button class="btn-sm" onclick="removeTtRow()">- 删末行</button>
+            <button class="btn-sm" onclick="addTtCol()">+ 加一列(星期)</button>
+            <button class="btn-sm" onclick="removeTtCol()">- 删末列</button>
+          </div>
+        </div>
+        <div class="tt-scroll">
+          <table class="tt-tbl" id="ttEditorTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: Habits, Countdown & Personalization -->
+    <div class="pane" id="pane-3">
+      <div class="card">
+        <div class="sec-hdr">
+          <div>
+            <div class="sec-title">🌟 21天好习惯打卡墙维护</div>
+            <div style="font-size:12px;color:#666;">实时显示齐伊苒在 N10 点亮的格子，家长也可增删习惯或点格子协助打卡</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm dark" onclick="addHabit()">+ 新增习惯</button>
+            <button class="btn-sm" onclick="resetAllHabitDays()">开启新一轮21天</button>
+          </div>
+        </div>
+        <div id="habitsEditorBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin-bottom:10px;">🎯 目标倒计时 & 👧 个性化寄语设置</div>
+        <div class="field-lbl">孩子姓名展示：</div>
+        <input type="text" id="cfgChildName" class="txt-in" placeholder="齐伊苒" />
+        <div class="field-lbl">台历鼓励寄语（显示在齐伊苒 N10 主界面）：</div>
+        <input type="text" id="cfgMotto" class="txt-in" placeholder="例如：伊苒加油！每天进步一点点！" />
+        <div class="field-lbl">倒计时目标名称（例如：期末考试 / 寒假 / 伊苒生日）：</div>
+        <input type="text" id="cfgCdTitle" class="txt-in" />
+        <div class="field-lbl">倒计时目标日期：</div>
+        <input type="date" id="cfgCdDate" class="txt-in" />
+        <button class="primary-btn" style="margin-top:14px;" onclick="saveProfileAndCountdown()">💾 保存设置并同步到 N10</button>
+      </div>
     </div>
   </div>
 </div>
@@ -216,47 +457,85 @@
 <script>
 var API_URL = "https://ifqjjvrkiurmbvojzahv.supabase.co/functions/v1/n10-inbox";
 var curPin = localStorage.getItem("n10_sender_pin") || "";
-var curSender = localStorage.getItem("n10_sender_role") || "爸爸";
-var rawImg = null;
-var rotDeg = 0;
-var filterMode = "doc"; // 'doc' | 'gray' | 'board'
+var curRole = localStorage.getItem("n10_sender_role") || "爸爸";
+
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+function fmtYMD(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+var todayYMD = fmtYMD(new Date());
+var selDate = todayYMD;
+var calYear = new Date().getFullYear();
+var calMonth = new Date().getMonth() + 1;
+
+// Synced Cloud State
+var state = {
+  messages: [],
+  tasks: [],
+  completions: {}, // key: task_id + "|" + done_date -> { is_done, updated_by }
+  config: {
+    profile: { child_name: "齐伊苒", nickname: "伊苒", motto: "日日行，不怕千万里；常常做，不怕千万事。" },
+    countdown: { title: "期末考试", date: "2027-01-20" },
+    timetable: {
+      subjects: ["语文","数学","英语","科学","道法","体育","音乐","美术","信息","阅读","班会","自习"],
+      cols: ["周一","周二","周三","周四","周五"],
+      rows: ["第1节","第2节","第3节","第4节","第5节","第6节"],
+      cells: []
+    },
+    habits: [],
+    pomo_stats: {}
+  }
+};
+
+var selectedSubj = "语文";
+var editingTaskId = null;
+var tfType = "once";
+var tfRecurDays = [1,2,3,4,5];
 
 function showToast(msg, isErr) {
   var box = document.getElementById("toastBox");
   box.textContent = msg;
   box.className = "toast " + (isErr ? "err" : "ok");
-  setTimeout(function() { box.className = "toast"; }, 5000);
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(function() { box.className = "toast"; }, 4000);
 }
 
-function initAuth() {
-  setSender(curSender);
-  if (!curPin) {
-    document.getElementById("pinGate").style.display = "block";
-    document.getElementById("mainApp").style.display = "none";
-    document.getElementById("btnLock").style.display = "none";
-  } else {
-    document.getElementById("pinGate").style.display = "none";
-    document.getElementById("mainApp").style.display = "block";
-    document.getElementById("btnLock").style.display = "inline-block";
-    loadHistory();
+function changeRole(v) {
+  curRole = v;
+  localStorage.setItem("n10_sender_role", v);
+}
+
+function switchPane(idx) {
+  var tabs = document.querySelectorAll(".nav-tab");
+  var panes = document.querySelectorAll(".pane");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].className = "nav-tab" + (i === idx ? " active" : "");
+    panes[i].className = "pane" + (i === idx ? " active" : "");
   }
 }
 
-async function saveAndVerifyPin() {
+function boot() {
+  document.getElementById("roleSelect").value = (curRole === "妈妈" ? "妈妈" : "爸爸");
+  if (!curPin) {
+    document.getElementById("pinGate").style.display = "block";
+    document.getElementById("mainApp").style.display = "none";
+    document.getElementById("topActions").style.display = "none";
+  } else {
+    document.getElementById("pinGate").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+    document.getElementById("topActions").style.display = "flex";
+    syncAll(false);
+  }
+}
+
+async function verifyAndEnter() {
   var p = document.getElementById("pinInput").value.trim();
   if (!p) return;
-  try {
-    var r = await fetch(API_URL + "?limit=5", { headers: { "x-n10-pin": p } });
-    var data = await r.json();
-    if (!r.ok || !data.ok) {
-      showToast(data.error || "口令错误，请重试", true);
-      return;
-    }
-    curPin = p;
+  curPin = p;
+  var ok = await syncAll(false);
+  if (ok) {
     localStorage.setItem("n10_sender_pin", p);
-    initAuth();
-  } catch (e) {
-    showToast("网络连接失败：" + e.message, true);
+    boot();
+  } else {
+    curPin = "";
   }
 }
 
@@ -264,35 +543,618 @@ function resetPin() {
   localStorage.removeItem("n10_sender_pin");
   curPin = "";
   document.getElementById("pinInput").value = "";
-  initAuth();
+  boot();
 }
 
-function setSender(role) {
-  curSender = role;
-  localStorage.setItem("n10_sender_role", role);
-  document.getElementById("snd-dad").className = "chip" + (role === "爸爸" ? " active" : "");
-  document.getElementById("snd-mom").className = "chip" + (role === "妈妈" ? " active" : "");
-  document.getElementById("snd-tch").className = "chip" + (role === "老师通知" ? " active" : "");
+/* ====== Cloud Sync & Mutations ====== */
+function applyPlannerSnapshot(pl) {
+  if (!pl) return;
+  state.tasks = pl.tasks || [];
+  state.completions = {};
+  (pl.completions || []).forEach(function(c) {
+    state.completions[c.task_id + "|" + c.done_date] = c;
+  });
+  if (pl.config) {
+    if (pl.config.profile) state.config.profile = pl.config.profile;
+    if (pl.config.countdown) state.config.countdown = pl.config.countdown;
+    if (pl.config.timetable) state.config.timetable = pl.config.timetable;
+    if (pl.config.habits) state.config.habits = pl.config.habits;
+    if (pl.config.pomo_stats) state.config.pomo_stats = pl.config.pomo_stats;
+  }
 }
 
-function fillNote(txt) {
-  document.getElementById("noteInput").value = txt;
+async function syncAll(manual) {
+  if (!curPin) return false;
+  var btn = document.getElementById("btnRefresh");
+  if (btn) btn.textContent = "同步中..";
+  try {
+    var r = await fetch(API_URL + "?limit=15", { headers: { "x-n10-pin": curPin } });
+    var data = await r.json();
+    if (r.status === 401 || !data.ok) {
+      showToast(data.error || "口令不正确", true);
+      if (r.status === 401) resetPin();
+      return false;
+    }
+    state.messages = data.messages || [];
+    applyPlannerSnapshot(data.planner);
+    renderEverything();
+    var now = new Date();
+    document.getElementById("syncStatusText").textContent =
+      "齐伊苒的小计划日历 · 最近同步 " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    if (manual) showToast("✅ 已拉取最新数据与图片");
+    return true;
+  } catch (e) {
+    showToast("网络同步失败：" + e.message, true);
+    return false;
+  } finally {
+    if (btn) btn.textContent = "↻ 立即刷新";
+  }
 }
 
+async function pushMutations(mutations, toastMsg) {
+  try {
+    var r = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-n10-pin": curPin },
+      body: JSON.stringify({ action: "sync_mutations", mutations: mutations })
+    });
+    var data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || "保存失败");
+    applyPlannerSnapshot(data.planner);
+    renderEverything();
+    if (toastMsg) showToast(toastMsg);
+  } catch (e) {
+    showToast("同步失败：" + e.message, true);
+  }
+}
+
+/* ====== Date & Task Matching Helpers ====== */
+function parseYMD(ymd) {
+  var p = ymd.split("-");
+  return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+function isoWeekday(ymd) {
+  var w = parseYMD(ymd).getDay();
+  return w === 0 ? 7 : w; // 1=Mon .. 7=Sun
+}
+function tasksForDate(ymd) {
+  var wd = isoWeekday(ymd);
+  return state.tasks.filter(function(t) {
+    if (t.task_type === "once") return t.target_date === ymd;
+    var days = t.recur_days || [];
+    return days.indexOf(wd) >= 0;
+  });
+}
+function isTaskDone(taskId, ymd) {
+  var c = state.completions[taskId + "|" + ymd];
+  return Boolean(c && c.is_done);
+}
+function formatRecurLabel(days) {
+  if (!days || !days.length) return "未设周期";
+  var s = days.slice().sort().join(",");
+  if (s === "1,2,3,4,5,6,7") return "每天";
+  if (s === "1,2,3,4,5") return "周一至周五";
+  if (s === "6,7") return "周末";
+  var names = ["","一","二","三","四","五","六","日"];
+  return "每周" + days.slice().sort().map(function(d){ return names[d]; }).join("、");
+}
+
+/* ====== Render Calendar & Tasks ====== */
+function renderCalendar() {
+  document.getElementById("calTitle").textContent = calYear + " 年 " + calMonth + " 月";
+  var firstDow = new Date(calYear, calMonth - 1, 1).getDay();
+  var offset = firstDow === 0 ? 6 : firstDow - 1;
+  var total = new Date(calYear, calMonth, 0).getDate();
+
+  var html = "<tr>";
+  for (var i = 0; i < offset; i++) html += "<td></td>";
+  for (var d = 1; d <= total; d++) {
+    var ymd = calYear + "-" + pad(calMonth) + "-" + pad(d);
+    var dayTasks = tasksForDate(ymd);
+    var doneCnt = 0, hasOnce = false;
+    dayTasks.forEach(function(t) {
+      if (isTaskDone(t.id, ymd)) doneCnt++;
+      if (t.task_type === "once") hasOnce = true;
+    });
+
+    var dot = "";
+    if (dayTasks.length > 0 && doneCnt === dayTasks.length && ymd <= todayYMD) {
+      dot = "✓";
+    } else if (doneCnt > 0) {
+      dot = doneCnt + "/" + dayTasks.length;
+    } else if (hasOnce) {
+      dot = "●";
+    }
+
+    var cls = "day-cell" + (ymd === todayYMD ? " is-today" : "") + (ymd === selDate ? " is-sel" : "");
+    html += '<td><div class="' + cls + '" onclick="selectDate(\'' + ymd + '\')">' +
+            d + '<span class="day-dot">' + dot + '</span></div></td>';
+    if ((offset + d) % 7 === 0 && d < total) html += "</tr><tr>";
+  }
+  var rem = (offset + total) % 7;
+  if (rem !== 0) for (var j = rem; j < 7; j++) html += "<td></td>";
+  html += "</tr>";
+  document.getElementById("calBody").innerHTML = html;
+}
+
+function shiftMonth(delta) {
+  calMonth += delta;
+  if (calMonth > 12) { calMonth = 1; calYear++; }
+  if (calMonth < 1) { calMonth = 12; calYear--; }
+  renderCalendar();
+}
+function jumpToday() {
+  todayYMD = fmtYMD(new Date());
+  selDate = todayYMD;
+  var d = parseYMD(selDate);
+  calYear = d.getFullYear();
+  calMonth = d.getMonth() + 1;
+  renderCalendar();
+  renderDayTasks();
+}
+function selectDate(ymd) {
+  selDate = ymd;
+  if (document.getElementById("taskFormBox").style.display !== "none" && !editingTaskId) {
+    document.getElementById("tfDate").value = selDate;
+  }
+  renderCalendar();
+  renderDayTasks();
+}
+
+function renderDayTasks() {
+  var wkNames = ["","星期一","星期二","星期三","星期四","星期五","星期六","星期日"];
+  var tag = selDate === todayYMD ? " · 今天" : (selDate > todayYMD ? " · 未来计划" : " · 历史记录");
+  document.getElementById("selDateTitle").textContent = selDate + "（" + wkNames[isoWeekday(selDate)] + tag + "）";
+
+  var list = tasksForDate(selDate);
+  var doneCnt = 0;
+  list.forEach(function(t) { if (isTaskDone(t.id, selDate)) doneCnt++; });
+
+  var pomoCnt = (state.config.pomo_stats && state.config.pomo_stats[selDate]) || 0;
+  document.getElementById("dayStatStrip").innerHTML =
+    '<span class="stat-pill">✅ 完成进度：' + doneCnt + ' / ' + list.length + '</span>' +
+    '<span class="stat-pill">🍅 当日专注番茄：' + pomoCnt + ' 个</span>';
+
+  var box = document.getElementById("dayTaskList");
+  if (list.length === 0) {
+    box.innerHTML = '<div style="padding:18px 4px;color:#888;font-size:14px;">这一天还没有安排任务，点右上角【+ 新增任务】添加吧！</div>';
+  } else {
+    box.innerHTML = "";
+    list.forEach(function(t) {
+      var comp = state.completions[t.id + "|" + selDate];
+      var done = Boolean(comp && comp.is_done);
+      var row = document.createElement("div");
+      row.className = "task-item" + (done ? " done" : "");
+
+      var badgeHtml = t.task_type === "once"
+        ? '<span class="badge once">一次性 · ' + t.target_date + '</span>'
+        : '<span class="badge recur">周期 · ' + formatRecurLabel(t.recur_days) + '</span>';
+      var whoHtml = done && comp
+        ? '<span class="badge done-who">✓ ' + (comp.updated_by || "已完成") + ' 打卡</span>'
+        : '';
+
+      row.innerHTML =
+        '<div class="t-chk">' + (done ? '✓' : '') + '</div>' +
+        '<div class="t-body">' +
+          '<div class="t-title">' + escapeHtml(t.title) + '</div>' +
+          '<div class="t-meta">' + badgeHtml + whoHtml + '</div>' +
+        '</div>';
+
+      row.querySelector(".t-chk").onclick = function() { toggleCompletion(t.id, selDate, !done); };
+      row.querySelector(".t-body").onclick = function() { toggleCompletion(t.id, selDate, !done); };
+
+      var btnEdit = document.createElement("button");
+      btnEdit.className = "btn-sm";
+      btnEdit.textContent = "编辑";
+      btnEdit.onclick = function() { openTaskEditor(t); };
+
+      var btnDel = document.createElement("button");
+      btnDel.className = "btn-sm danger";
+      btnDel.textContent = "删";
+      btnDel.onclick = function() { removeTask(t); };
+
+      row.appendChild(btnEdit);
+      row.appendChild(btnDel);
+      box.appendChild(row);
+    });
+  }
+
+  // All recurring tasks summary
+  var recurTasks = state.tasks.filter(function(t) { return t.task_type === "recurring"; });
+  document.getElementById("recurCountLbl").textContent = "共 " + recurTasks.length + " 项";
+  var rBox = document.getElementById("allRecurList");
+  rBox.innerHTML = "";
+  recurTasks.forEach(function(t) {
+    var r = document.createElement("div");
+    r.className = "task-item";
+    r.innerHTML =
+      '<div class="t-body" style="cursor:default;">' +
+        '<div class="t-title" style="font-size:14px;">' + escapeHtml(t.title) + '</div>' +
+        '<div class="t-meta"><span class="badge recur">' + formatRecurLabel(t.recur_days) + '</span></div>' +
+      '</div>';
+    var eBtn = document.createElement("button");
+    eBtn.className = "btn-sm";
+    eBtn.textContent = "编辑";
+    eBtn.onclick = function() { openTaskEditor(t); };
+    var dBtn = document.createElement("button");
+    dBtn.className = "btn-sm danger";
+    dBtn.textContent = "删";
+    dBtn.onclick = function() { removeTask(t); };
+    r.appendChild(eBtn);
+    r.appendChild(dBtn);
+    rBox.appendChild(r);
+  });
+}
+
+function toggleCompletion(taskId, ymd, nextVal) {
+  pushMutations([{
+    op: "set_completion",
+    task_id: taskId,
+    done_date: ymd,
+    is_done: nextVal,
+    updated_by: curRole
+  }], nextVal ? "✅ 已标记完成" : "已取消完成标记");
+}
+
+/* ====== Task Editor (Once vs Recurring) ====== */
+function openTaskEditor(task) {
+  editingTaskId = task ? task.id : null;
+  document.getElementById("taskFormBox").style.display = "block";
+  document.getElementById("taskFormTitle").textContent = task ? "✏️ 编辑任务" : ("➕ 新增任务（当前选日：" + selDate + "）");
+  document.getElementById("tfTitle").value = task ? task.title : "";
+  document.getElementById("tfDate").value = (task && task.target_date) ? task.target_date : selDate;
+  tfRecurDays = (task && task.recur_days && task.recur_days.length) ? task.recur_days.slice() : [1,2,3,4,5,6,7];
+  setTaskFormType(task ? task.task_type : "once");
+  document.getElementById("tfTitle").focus();
+}
+
+function closeTaskEditor() {
+  document.getElementById("taskFormBox").style.display = "none";
+  editingTaskId = null;
+}
+
+function setTaskFormType(tp) {
+  tfType = tp;
+  document.getElementById("tfTypeOnce").className = "chip" + (tp === "once" ? " active" : "");
+  document.getElementById("tfTypeRecur").className = "chip" + (tp === "recurring" ? " active" : "");
+  document.getElementById("tfOnceArea").style.display = tp === "once" ? "block" : "none";
+  document.getElementById("tfRecurArea").style.display = tp === "recurring" ? "block" : "none";
+  renderWeekChips();
+}
+
+function setRecurPreset(arr) {
+  tfRecurDays = arr.slice();
+  renderWeekChips();
+}
+
+function renderWeekChips() {
+  var names = ["","周一","周二","周三","周四","周五","周六","周日"];
+  var box = document.getElementById("tfWeekChips");
+  box.innerHTML = "";
+  for (var d = 1; d <= 7; d++) {
+    (function(day) {
+      var on = tfRecurDays.indexOf(day) >= 0;
+      var b = document.createElement("button");
+      b.className = "chip" + (on ? " active" : "");
+      b.textContent = names[day];
+      b.onclick = function() {
+        var pos = tfRecurDays.indexOf(day);
+        if (pos >= 0) tfRecurDays.splice(pos, 1);
+        else tfRecurDays.push(day);
+        renderWeekChips();
+      };
+      box.appendChild(b);
+    })(d);
+  }
+}
+
+function saveTaskForm() {
+  var title = document.getElementById("tfTitle").value.trim();
+  if (!title) { showToast("请输入任务内容", true); return; }
+  if (tfType === "recurring" && tfRecurDays.length === 0) {
+    showToast("请至少选择一天重复星期", true);
+    return;
+  }
+  var tDate = document.getElementById("tfDate").value || selDate;
+  var id = editingTaskId || ("tsk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+  var taskObj = {
+    id: id,
+    title: title,
+    task_type: tfType,
+    target_date: tfType === "once" ? tDate : null,
+    recur_days: tfType === "recurring" ? tfRecurDays.slice().sort() : [],
+    sort_order: editingTaskId ? 50 : 100,
+    created_by: curRole,
+    is_deleted: false
+  };
+  closeTaskEditor();
+  pushMutations([{ op: "upsert_task", task: taskObj }], "✅ 任务已同步到齐伊苒的 N10");
+}
+
+function removeTask(t) {
+  var tip = t.task_type === "recurring"
+    ? "确定删除周期性任务「" + t.title + "」吗？"
+    : "确定删除任务「" + t.title + "」吗？";
+  if (!confirm(tip)) return;
+  pushMutations([{ op: "delete_task", id: t.id }], "已删除任务");
+}
+
+/* ====== TAB 2: Dynamic Timetable & Subjects ====== */
+function normalizeTimetable() {
+  var tt = state.config.timetable || {};
+  if (!Array.isArray(tt.subjects) || !tt.subjects.length) tt.subjects = ["语文","数学","英语","体育","美术"];
+  if (!Array.isArray(tt.cols) || !tt.cols.length) tt.cols = ["周一","周二","周三","周四","周五"];
+  if (!Array.isArray(tt.rows) || !tt.rows.length) tt.rows = ["第1节","第2节","第3节","第4节","第5节","第6节"];
+  if (!Array.isArray(tt.cells)) tt.cells = [];
+  while (tt.cells.length < tt.rows.length) tt.cells.push([]);
+  for (var r = 0; r < tt.rows.length; r++) {
+    if (!Array.isArray(tt.cells[r])) tt.cells[r] = [];
+    while (tt.cells[r].length < tt.cols.length) tt.cells[r].push("");
+    tt.cells[r] = tt.cells[r].slice(0, tt.cols.length);
+  }
+  tt.cells = tt.cells.slice(0, tt.rows.length);
+  state.config.timetable = tt;
+  return tt;
+}
+
+function saveTimetableCloud(msg) {
+  pushMutations([{ op: "set_config", key: "timetable", value: state.config.timetable, updated_by: curRole }], msg || "✅ 课表已同步");
+}
+
+function renderTimetableEditor() {
+  var tt = normalizeTimetable();
+  if (tt.subjects.indexOf(selectedSubj) < 0 && selectedSubj !== "__CLEAR__") {
+    selectedSubj = tt.subjects[0] || "__CLEAR__";
+  }
+
+  var sc = document.getElementById("subjChips");
+  sc.innerHTML = "";
+  tt.subjects.forEach(function(s) {
+    var b = document.createElement("button");
+    b.className = "chip" + (selectedSubj === s ? " active" : "");
+    b.textContent = s;
+    b.onclick = function() { selectedSubj = s; renderTimetableEditor(); };
+    sc.appendChild(b);
+  });
+  var clr = document.createElement("button");
+  clr.className = "chip" + (selectedSubj === "__CLEAR__" ? " active" : "");
+  clr.textContent = "🧹 橡皮清空";
+  clr.onclick = function() { selectedSubj = "__CLEAR__"; renderTimetableEditor(); };
+  sc.appendChild(clr);
+
+  var tbl = document.getElementById("ttEditorTable");
+  var html = "<thead><tr><th>节次 \\ 星期</th>";
+  for (var c = 0; c < tt.cols.length; c++) {
+    html += '<th onclick="renameTtCol(' + c + ')">' + escapeHtml(tt.cols[c]) + ' ✎</th>';
+  }
+  html += "</tr></thead><tbody>";
+  for (var r = 0; r < tt.rows.length; r++) {
+    html += '<tr><td class="row-hdr" onclick="renameTtRow(' + r + ')">' + escapeHtml(tt.rows[r]) + ' ✎</td>';
+    for (var k = 0; k < tt.cols.length; k++) {
+      var val = tt.cells[r][k] || "";
+      html += '<td class="tt-cell" onclick="paintTtCell(' + r + ',' + k + ')">' + escapeHtml(val) + '</td>';
+    }
+    html += "</tr>";
+  }
+  html += "</tbody>";
+  tbl.innerHTML = html;
+}
+
+function paintTtCell(r, c) {
+  var tt = normalizeTimetable();
+  tt.cells[r][c] = (selectedSubj === "__CLEAR__") ? "" : selectedSubj;
+  saveTimetableCloud("✅ 已更新课表");
+}
+
+function addSubject() {
+  var name = prompt("请输入新科目名称（例如：编程 / 书法 / 外教）：");
+  if (!name || !name.trim()) return;
+  name = name.trim();
+  var tt = normalizeTimetable();
+  if (tt.subjects.indexOf(name) >= 0) { showToast("该科目已存在", true); return; }
+  tt.subjects.push(name);
+  selectedSubj = name;
+  saveTimetableCloud("✅ 已新增科目：" + name);
+}
+
+function renameSubject() {
+  if (!selectedSubj || selectedSubj === "__CLEAR__") { showToast("请先点选一个要修改的科目", true); return; }
+  var next = prompt("修改科目「" + selectedSubj + "」的名称：", selectedSubj);
+  if (!next || !next.trim() || next.trim() === selectedSubj) return;
+  next = next.trim();
+  var tt = normalizeTimetable();
+  var idx = tt.subjects.indexOf(selectedSubj);
+  if (idx >= 0) tt.subjects[idx] = next;
+  for (var r = 0; r < tt.rows.length; r++) {
+    for (var c = 0; c < tt.cols.length; c++) {
+      if (tt.cells[r][c] === selectedSubj) tt.cells[r][c] = next;
+    }
+  }
+  selectedSubj = next;
+  saveTimetableCloud("✅ 已修改科目名称");
+}
+
+function deleteSubject() {
+  if (!selectedSubj || selectedSubj === "__CLEAR__") { showToast("请先点选一个要删除的科目", true); return; }
+  if (!confirm("确定删除科目「" + selectedSubj + "」吗？")) return;
+  var tt = normalizeTimetable();
+  tt.subjects = tt.subjects.filter(function(s) { return s !== selectedSubj; });
+  selectedSubj = tt.subjects[0] || "__CLEAR__";
+  saveTimetableCloud("已删除科目");
+}
+
+function addTtRow() {
+  var tt = normalizeTimetable();
+  var defName = "第" + (tt.rows.length + 1) + "节";
+  var nm = prompt("新增行的节次名称：", defName);
+  if (!nm || !nm.trim()) return;
+  tt.rows.push(nm.trim());
+  var emptyRow = [];
+  for (var c = 0; c < tt.cols.length; c++) emptyRow.push("");
+  tt.cells.push(emptyRow);
+  saveTimetableCloud("✅ 已新增一行：" + nm.trim());
+}
+
+function removeTtRow() {
+  var tt = normalizeTimetable();
+  if (tt.rows.length <= 1) { showToast("至少保留一行", true); return; }
+  var last = tt.rows[tt.rows.length - 1];
+  if (!confirm("确定删除最后一行「" + last + "」吗？")) return;
+  tt.rows.pop();
+  tt.cells.pop();
+  saveTimetableCloud("已删除末行");
+}
+
+function addTtCol() {
+  var tt = normalizeTimetable();
+  var presets = ["周一","周二","周三","周四","周五","周六","周日"];
+  var defCol = presets[tt.cols.length] || ("第" + (tt.cols.length + 1) + "列");
+  var nm = prompt("新增列的名称（如：周六 / 周日）：", defCol);
+  if (!nm || !nm.trim()) return;
+  tt.cols.push(nm.trim());
+  for (var r = 0; r < tt.rows.length; r++) tt.cells[r].push("");
+  saveTimetableCloud("✅ 已新增一列：" + nm.trim());
+}
+
+function removeTtCol() {
+  var tt = normalizeTimetable();
+  if (tt.cols.length <= 1) { showToast("至少保留一列", true); return; }
+  var last = tt.cols[tt.cols.length - 1];
+  if (!confirm("确定删除最后一列「" + last + "」吗？")) return;
+  tt.cols.pop();
+  for (var r = 0; r < tt.rows.length; r++) tt.cells[r].pop();
+  saveTimetableCloud("已删除末列");
+}
+
+function renameTtRow(r) {
+  var tt = normalizeTimetable();
+  var nm = prompt("修改节次名称：", tt.rows[r]);
+  if (!nm || !nm.trim()) return;
+  tt.rows[r] = nm.trim();
+  saveTimetableCloud("✅ 已更新节次名");
+}
+
+function renameTtCol(c) {
+  var tt = normalizeTimetable();
+  var nm = prompt("修改星期/列名称：", tt.cols[c]);
+  if (!nm || !nm.trim()) return;
+  tt.cols[c] = nm.trim();
+  saveTimetableCloud("✅ 已更新列名");
+}
+
+/* ====== TAB 3: Habits & Personalization ====== */
+function renderHabitsAndProfile() {
+  var habits = state.config.habits || [];
+  var box = document.getElementById("habitsEditorBox");
+  box.innerHTML = "";
+  if (!habits.length) {
+    box.innerHTML = '<div style="color:#888;font-size:13px;">暂无习惯项，点右上角【+ 新增习惯】添加</div>';
+  }
+  habits.forEach(function(h, idx) {
+    var card = document.createElement("div");
+    card.className = "hab-card";
+    var days = h.days || [];
+    var hdr = document.createElement("div");
+    hdr.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+    hdr.innerHTML = '<span style="font-size:15px;font-weight:800;">' + escapeHtml(h.name) + '（已打卡 ' + days.length + '/21 天）</span>';
+
+    var act = document.createElement("div");
+    act.style.cssText = "display:flex;gap:6px;";
+    var bRen = document.createElement("button");
+    bRen.className = "btn-sm";
+    bRen.textContent = "改名";
+    bRen.onclick = function() {
+      var nm = prompt("修改好习惯名称：", h.name);
+      if (!nm || !nm.trim()) return;
+      state.config.habits[idx].name = nm.trim();
+      pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已修改习惯名");
+    };
+    var bDel = document.createElement("button");
+    bDel.className = "btn-sm danger";
+    bDel.textContent = "删除";
+    bDel.onclick = function() {
+      if (!confirm("确定删除习惯「" + h.name + "」吗？")) return;
+      state.config.habits.splice(idx, 1);
+      pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "已删除习惯");
+    };
+    act.appendChild(bRen);
+    act.appendChild(bDel);
+    hdr.appendChild(act);
+    card.appendChild(hdr);
+
+    var dots = document.createElement("div");
+    dots.className = "hab-dots";
+    for (var d = 1; d <= 21; d++) {
+      (function(dayNum) {
+        var on = days.indexOf(dayNum) >= 0;
+        var cell = document.createElement("div");
+        cell.className = "h-dot" + (on ? " on" : "");
+        cell.textContent = on ? "✓" : dayNum;
+        cell.onclick = function() {
+          var arr = state.config.habits[idx].days || [];
+          var p = arr.indexOf(dayNum);
+          if (p >= 0) arr.splice(p, 1); else arr.push(dayNum);
+          state.config.habits[idx].days = arr;
+          pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }]);
+        };
+        dots.appendChild(cell);
+      })(d);
+    }
+    card.appendChild(dots);
+    box.appendChild(card);
+  });
+
+  var pf = state.config.profile || {};
+  var cd = state.config.countdown || {};
+  document.getElementById("cfgChildName").value = pf.child_name || "齐伊苒";
+  document.getElementById("cfgMotto").value = pf.motto || "";
+  document.getElementById("cfgCdTitle").value = cd.title || "期末考试";
+  document.getElementById("cfgCdDate").value = cd.date || "2027-01-20";
+}
+
+function addHabit() {
+  var nm = prompt("请输入新的 21 天好习惯名称（如：练琴30分钟 / 早睡不赖床）：");
+  if (!nm || !nm.trim()) return;
+  if (!Array.isArray(state.config.habits)) state.config.habits = [];
+  state.config.habits.push({ id: "hab_" + Date.now(), name: nm.trim(), days: [] });
+  pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已新增好习惯");
+}
+
+function resetAllHabitDays() {
+  if (!confirm("确定清空所有习惯的打卡进度，开启新一轮 21 天挑战吗？")) return;
+  (state.config.habits || []).forEach(function(h) { h.days = []; });
+  pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已开启新一轮 21 天打卡");
+}
+
+function saveProfileAndCountdown() {
+  var cname = document.getElementById("cfgChildName").value.trim() || "齐伊苒";
+  var motto = document.getElementById("cfgMotto").value.trim();
+  var cdTitle = document.getElementById("cfgCdTitle").value.trim() || "期末考试";
+  var cdDate = document.getElementById("cfgCdDate").value || "2027-01-20";
+
+  pushMutations([
+    { op: "set_config", key: "profile", value: { child_name: cname, nickname: cname.slice(-2), motto: motto }, updated_by: curRole },
+    { op: "set_config", key: "countdown", value: { title: cdTitle, date: cdDate }, updated_by: curRole }
+  ], "✅ 个性化设置与倒计时已同步到齐伊苒的 N10");
+}
+
+/* ====== TAB 1: Photo Sender & History ====== */
+var rawImg = null, rotDeg = 0, filterMode = "doc";
+
+function fillNote(txt) { document.getElementById("noteInput").value = txt; }
 function handleFileSelect(ev) {
   var f = ev.target.files && ev.target.files[0];
   if (f) loadImageFile(f);
 }
-
 function loadImageFile(file) {
   var reader = new FileReader();
   reader.onload = function(e) {
     var img = new Image();
     img.onload = function() {
-      rawImg = img;
-      rotDeg = 0;
+      rawImg = img; rotDeg = 0;
       document.getElementById("previewArea").style.display = "block";
       document.getElementById("sendBtn").disabled = false;
+      switchPane(1);
       renderPreview();
     };
     img.src = e.target.result;
@@ -300,14 +1162,13 @@ function loadImageFile(file) {
   reader.readAsDataURL(file);
 }
 
-// Clipboard paste & Drag-drop for Mac WeChat!
 window.addEventListener("paste", function(e) {
   var items = (e.clipboardData || window.clipboardData).items;
   if (!items) return;
   for (var i = 0; i < items.length; i++) {
     if (items[i].type.indexOf("image") !== -1) {
       loadImageFile(items[i].getAsFile());
-      showToast("已从剪贴板粘贴图片！");
+      showToast("已从剪贴板粘贴图片");
       break;
     }
   }
@@ -317,11 +1178,8 @@ var dz = document.getElementById("dropZone");
 dz.addEventListener("dragover", function(e) { e.preventDefault(); dz.classList.add("drag"); });
 dz.addEventListener("dragleave", function() { dz.classList.remove("drag"); });
 dz.addEventListener("drop", function(e) {
-  e.preventDefault();
-  dz.classList.remove("drag");
-  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-    loadImageFile(e.dataTransfer.files[0]);
-  }
+  e.preventDefault(); dz.classList.remove("drag");
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
 });
 
 function setFilter(mode) {
@@ -331,11 +1189,7 @@ function setFilter(mode) {
   document.getElementById("flt-board").className = "chip" + (mode === "board" ? " active" : "");
   renderPreview();
 }
-
-function rotateImg() {
-  rotDeg = (rotDeg + 90) % 360;
-  renderPreview();
-}
+function rotateImg() { rotDeg = (rotDeg + 90) % 360; renderPreview(); }
 
 function renderPreview() {
   if (!rawImg) return;
@@ -343,12 +1197,9 @@ function renderPreview() {
   var sw = rawImg.width, sh = rawImg.height;
   var scale = Math.min(1, MAX_SIDE / Math.max(sw, sh));
   var dw = Math.round(sw * scale), dh = Math.round(sh * scale);
-
   var cvs = document.getElementById("previewCanvas");
   var swap = (rotDeg === 90 || rotDeg === 270);
-  cvs.width = swap ? dh : dw;
-  cvs.height = swap ? dw : dh;
-
+  cvs.width = swap ? dh : dw; cvs.height = swap ? dw : dh;
   var ctx = cvs.getContext("2d");
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, cvs.width, cvs.height);
@@ -362,22 +1213,14 @@ function renderPreview() {
   var d = imgData.data;
   var hist = new Uint32Array(256);
   var totalPx = cvs.width * cvs.height;
-
   for (var i = 0; i < d.length; i += 4) {
     var lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-    d[i] = lum;
-    hist[lum]++;
+    d[i] = lum; hist[lum]++;
   }
-
   if (filterMode === "gray") {
-    for (var j = 0; j < d.length; j += 4) {
-      var v = d[j];
-      d[j + 1] = v; d[j + 2] = v;
-    }
+    for (var j = 0; j < d.length; j += 4) { d[j+1] = d[j]; d[j+2] = d[j]; }
   } else {
-    // Auto percentile levels stretch for crisp E-Ink document / blackboard rendering
-    var lowCut = totalPx * 0.03;
-    var highCut = totalPx * 0.86;
+    var lowCut = totalPx * 0.03, highCut = totalPx * 0.86;
     var pLow = 0, pHigh = 255, acc = 0;
     for (var k = 0; k < 256; k++) {
       acc += hist[k];
@@ -385,25 +1228,16 @@ function renderPreview() {
       if (acc < highCut) pHigh = k;
     }
     if (pHigh - pLow < 40) { pLow = 20; pHigh = 235; }
-
     for (var m = 0; m < d.length; m += 4) {
-      var rawL = d[m];
-      if (filterMode === "board") rawL = 255 - rawL;
-      var norm;
-      if (filterMode === "board") {
-        // Recompute simple contrast stretch after inversion
-        norm = (rawL - (255 - pHigh)) / Math.max(40, pHigh - pLow);
-      } else {
-        norm = (rawL - pLow) / (pHigh - pLow);
-      }
-      if (norm < 0) norm = 0;
-      if (norm > 1) norm = 1;
-      // Push paper background to crisp white and ink to rich black
+      var rawL = filterMode === "board" ? (255 - d[m]) : d[m];
+      var norm = filterMode === "board"
+        ? (rawL - (255 - pHigh)) / Math.max(40, pHigh - pLow)
+        : (rawL - pLow) / (pHigh - pLow);
+      if (norm < 0) norm = 0; if (norm > 1) norm = 1;
       var out = norm > 0.88 ? 255 : Math.round(Math.pow(norm, 1.22) * 255);
-      d[m] = out; d[m + 1] = out; d[m + 2] = out;
+      d[m] = out; d[m+1] = out; d[m+2] = out;
     }
   }
-
   ctx.putImageData(imgData, 0, 0);
   document.getElementById("imgMeta").textContent = "已优化为汉王 N10 墨水屏尺寸：" + cvs.width + " × " + cvs.height;
 }
@@ -411,112 +1245,98 @@ function renderPreview() {
 async function sendPhoto() {
   if (!rawImg || !curPin) return;
   var btn = document.getElementById("sendBtn");
-  btn.disabled = true;
-  btn.textContent = "⏳ 正在投递到云端信箱...";
-
+  btn.disabled = true; btn.textContent = "⏳ 正在投递到云端...";
   try {
     var cvs = document.getElementById("previewCanvas");
     var dataUrl = cvs.toDataURL("image/jpeg", 0.84);
     var note = document.getElementById("noteInput").value.trim();
-
     var resp = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-n10-pin": curPin
-      },
+      headers: { "Content-Type": "application/json", "x-n10-pin": curPin },
       body: JSON.stringify({
-        image_base64: dataUrl,
-        mime_type: "image/jpeg",
-        note: note,
-        sender: curSender,
-        width: cvs.width,
-        height: cvs.height
+        image_base64: dataUrl, mime_type: "image/jpeg",
+        note: note, sender: curRole, width: cvs.width, height: cvs.height
       })
     });
     var res = await resp.json();
-    if (!resp.ok || !res.ok) {
-      if (resp.status === 401) resetPin();
-      throw new Error(res.error || "发送失败");
-    }
-
-    showToast("✅ 投递成功！女儿书桌上的汉王 N10 将在 1 分钟内自动弹出显示！");
+    if (!resp.ok || !res.ok) throw new Error(res.error || "发送失败");
+    showToast("✅ 投递成功！齐伊苒的 N10 将在 1 分钟内自动全屏弹出！");
     document.getElementById("noteInput").value = "";
     document.getElementById("fileInput").value = "";
     document.getElementById("previewArea").style.display = "none";
     rawImg = null;
-    btn.textContent = "🚀 发送到女儿汉王 N10";
-    loadHistory();
+    await syncAll(false);
   } catch (e) {
     showToast("发送失败：" + e.message, true);
     btn.disabled = false;
-    btn.textContent = "🚀 发送到女儿汉王 N10";
+  } finally {
+    btn.textContent = "🚀 发送到齐伊苒的 N10（约1分钟自动弹出）";
   }
 }
 
 function fmtTime(iso) {
   var d = new Date(iso);
-  var pad = function(n) { return n < 10 ? "0" + n : "" + n; };
   return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
 
-async function loadHistory() {
-  if (!curPin) return;
+function renderPhotoHistory() {
   var box = document.getElementById("histList");
-  try {
-    var r = await fetch(API_URL + "?limit=12", { headers: { "x-n10-pin": curPin } });
-    var data = await r.json();
-    if (r.status === 401) { resetPin(); return; }
-    if (!data.ok) throw new Error(data.error || "加载失败");
-    var list = data.messages || [];
-    if (list.length === 0) {
-      box.innerHTML = "<div style='padding:10px 0;color:#888;'>目前还没有发送过图片，发一张试试吧！</div>";
-      return;
-    }
-    box.innerHTML = "";
-    list.forEach(function(m) {
-      var row = document.createElement("div");
-      row.className = "hist-item";
-      row.innerHTML =
-        "<img class='hist-thumb' src='" + m.image_url + "' alt='thumb' />" +
-        "<div class='hist-body'>" +
-          "<div class='hist-note'>" + (m.note ? m.note : "（无文字附言）") + "</div>" +
-          "<div class='hist-time'>[" + m.sender + "] · " + fmtTime(m.created_at) + "</div>" +
-        "</div>";
-      var del = document.createElement("button");
-      del.className = "del-btn";
-      del.textContent = "撤回";
-      del.onclick = function() { deleteMsg(m.id); };
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-  } catch (e) {
-    box.textContent = "读取列表失败：" + e.message;
+  var list = state.messages || [];
+  if (!list.length) {
+    box.innerHTML = "<div style='padding:10px 0;color:#888;'>目前收件箱里还没有图片</div>";
+    return;
   }
+  box.innerHTML = "";
+  list.forEach(function(m) {
+    var row = document.createElement("div");
+    row.className = "hist-item";
+    row.innerHTML =
+      "<img class='hist-thumb' src='" + m.image_url + "' alt='thumb' />" +
+      "<div style='flex:1;min-width:0;'>" +
+        "<div style='font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" + escapeHtml(m.note || "（无文字附言）") + "</div>" +
+        "<div style='font-size:12px;color:#666;margin-top:3px;'>[" + escapeHtml(m.sender) + "] · " + fmtTime(m.created_at) + "</div>" +
+      "</div>";
+    var del = document.createElement("button");
+    del.className = "btn-sm danger";
+    del.textContent = "撤回";
+    del.onclick = async function() {
+      if (!confirm("确定从齐伊苒 N10 收件箱撤回删除这张图片吗？")) return;
+      await fetch(API_URL + "?id=" + m.id, { method: "DELETE", headers: { "x-n10-pin": curPin } });
+      showToast("已撤回图片");
+      syncAll(false);
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
 }
 
-async function deleteMsg(id) {
-  if (!confirm("确定从女儿 N10 收件箱里撤回删除这张图片吗？")) return;
-  try {
-    var r = await fetch(API_URL + "?id=" + id, {
-      method: "DELETE",
-      headers: { "x-n10-pin": curPin }
-    });
-    var data = await r.json();
-    if (data.ok) {
-      showToast("已撤回删除");
-      loadHistory();
-    }
-  } catch (e) {
-    showToast("删除失败：" + e.message, true);
-  }
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function renderEverything() {
+  renderCalendar();
+  renderDayTasks();
+  renderPhotoHistory();
+  renderTimetableEditor();
+  renderHabitsAndProfile();
 }
 
 document.getElementById("pinInput").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") saveAndVerifyPin();
+  if (e.key === "Enter") verifyAndEnter();
 });
 
-initAuth();
+// Auto-refresh when parent switches back to browser/PWA
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden && curPin) syncAll(false);
+});
+setInterval(function() {
+  if (!document.hidden && curPin) syncAll(false);
+}, 45000);
+
+boot();
 </script>
 </body>
 </html>
