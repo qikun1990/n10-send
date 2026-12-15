@@ -43,7 +43,6 @@
   .wrap { max-width: 1020px; margin: 0 auto; }
   .z-ico { width: 17px; height: 17px; vertical-align: -3px; display: inline-block; flex-shrink: 0; }
 
-  /* Zelda Storybook Header */
   .hdr {
     display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
@@ -73,20 +72,24 @@
 
   .btn-sm {
     border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink);
-    border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    border-radius: 10px; padding: 6px 11px; font-size: 13px; font-weight: 800; cursor: pointer;
     transition: transform 0.08s ease;
   }
   .btn-sm:active { transform: scale(0.97); }
+  .btn-sm:disabled { opacity: 0.35; cursor: default; }
   .btn-sm.dark {
     background: var(--emerald); color: #fffdf7; border-color: var(--emerald-dark);
     box-shadow: 0 2px 0 var(--emerald-dark);
   }
-  .btn-sm.gold {
-    background: var(--gold-bright); color: #3a2900; border-color: #b5830e;
-  }
+  .btn-sm.gold { background: var(--gold-bright); color: #3a2900; border-color: #b5830e; }
   .btn-sm.danger { border-color: #f5b5b5; color: var(--heart); background: #fff5f5; }
+  .btn-icon {
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink);
+    border-radius: 8px; width: 28px; height: 28px; font-size: 13px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-icon:disabled { opacity: 0.3; cursor: default; }
 
-  /* Zelda Adventure Navigation Tabs */
   .nav-bar {
     display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto;
     background: var(--bg-accent); padding: 6px; border-radius: 15px;
@@ -104,7 +107,6 @@
     box-shadow: 0 2px 6px rgba(140, 105, 20, 0.14);
   }
 
-  /* Hylian Storybook Frame Card */
   .card {
     background: var(--card); border-radius: 16px; padding: 16px;
     border: 2px solid var(--line);
@@ -169,7 +171,7 @@
   .day-cell.is-sel { background: var(--emerald); color: #fff; border-color: var(--gold); }
   .day-fest { display: block; font-size: 9.5px; line-height: 1.1; color: #b45309; height: 11px; overflow: hidden; }
   .day-cell.is-sel .day-fest { color: #fde68a; }
-  .day-dot { display: block; font-size: 9.5px; line-height: 1; margin-top: 1px; height: 10px; color: var(--emerald); font-weight: 900; }
+  .day-dot { display: block; font-size: 9.5px; line-height: 1; margin-top: 1px; height: 11px; color: var(--emerald); font-weight: 900; }
   .day-cell.is-sel .day-dot { color: #a7f3d0; }
 
   .stat-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -178,35 +180,35 @@
     padding: 6px 11px; font-size: 12.5px; font-weight: 800; color: #4d3808;
   }
 
-  /* Requirement #18: Elegant Quest-Card Task Layout */
   .quest-list { display: flex; flex-direction: column; gap: 9px; }
   .task-item {
-    display: flex; align-items: center; gap: 11px;
+    display: flex; align-items: center; gap: 10px;
     padding: 11px 12px; border-radius: 13px;
     border: 1.5px solid var(--line);
     background: #ffffff;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    flex-wrap: wrap;
   }
   .task-item:hover { border-color: var(--gold); }
   .task-item.done { background: #f5f9f6; border-color: #c6e2d0; }
   .t-chk {
-    width: 28px; height: 28px; border: 2px solid var(--emerald); border-radius: 8px;
+    width: 27px; height: 27px; border: 2px solid var(--emerald); border-radius: 7px;
     transform: rotate(45deg);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; flex-shrink: 0; background: #fff; margin: 2px;
   }
   .t-chk span { transform: rotate(-45deg); font-size: 15px; font-weight: 900; }
   .task-item.done .t-chk { background: var(--emerald); border-color: var(--gold); color: #fff; }
-  .t-body { flex: 1; min-width: 0; cursor: pointer; }
-  .t-title { font-size: 15.5px; font-weight: 800; word-break: break-word; color: var(--ink); }
+  .t-body { flex: 1; min-width: 160px; cursor: pointer; }
+  .t-title { font-size: 15px; font-weight: 800; word-break: break-word; color: var(--ink); }
   .task-item.done .t-title { text-decoration: line-through; color: #7a8a80; }
-  .t-meta { font-size: 11.5px; color: var(--sub); margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .t-meta { font-size: 11.5px; color: var(--sub); margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .badge { display: inline-block; padding: 1.5px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #f0ece1; color: #4a4333; }
   .badge.once { background: var(--ocarina-soft); color: var(--ocarina); }
   .badge.recur { background: var(--gold-soft); color: #92600a; }
+  .badge.habit { background: var(--heart-soft); color: var(--heart); border: 1px solid #f8b4b4; }
   .badge.done-who { background: var(--emerald-soft); color: var(--emerald-dark); }
   .badge.dur { background: var(--ocarina); color: #fff; }
-  .t-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .t-actions { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
 
   .form-box {
     background: #faf5e6; border: 1.5px solid var(--line-strong); border-radius: 14px;
@@ -224,8 +226,28 @@
     border-radius: 10px; padding: 6px 11px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
   .chip.active { background: var(--emerald); color: #fff; border-color: var(--emerald-dark); }
+  .chip.heart-on { background: var(--heart); color: #fff; border-color: #9b1c1c; }
 
-  /* ===== TAB 1: Analytics & Scrollable Multi-Task Rankings (#13 & #19) ===== */
+  /* ===== TAB 1: Heart Containers Sanctuary + Analytics ===== */
+  .heart-sanctuary-list { display: flex; flex-direction: column; gap: 11px; }
+  .heart-hab-row {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #fff;
+  }
+  .hh-hdr {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+  }
+  .hh-title { font-size: 15px; font-weight: 900; color: var(--emerald-dark); display: flex; align-items: center; gap: 6px; }
+  .hh-hearts-grid { display: flex; gap: 5px; flex-wrap: wrap; }
+  .zelda-heart-slot {
+    width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid #e5b8b8;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #d8a0a0; background: #fff9f9;
+  }
+  .zelda-heart-slot.filled {
+    background: var(--heart); border-color: #9b1c1c; color: #fff;
+    box-shadow: 0 1px 3px rgba(197, 48, 48, 0.25);
+  }
+
   .kpi-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
   }
@@ -242,12 +264,8 @@
   @media (min-width: 780px) {
     .charts-grid { grid-template-columns: 1.15fr 0.85fr; }
   }
-  .rank-scroll-box {
-    max-height: 310px; overflow-y: auto; padding-right: 4px;
-  }
-  .rep-scroll-box {
-    max-height: 420px; overflow-y: auto; overflow-x: auto;
-  }
+  .rank-scroll-box { max-height: 310px; overflow-y: auto; padding-right: 4px; }
+  .rep-scroll-box { max-height: 420px; overflow-y: auto; overflow-x: auto; }
   .hbar-row { margin-bottom: 10px; }
   .hbar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 3px; gap: 8px; }
   .hbar-track { height: 12px; background: #ede5d0; border-radius: 6px; overflow: hidden; }
@@ -256,7 +274,7 @@
   table.rep-tbl th, table.rep-tbl td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; }
   table.rep-tbl th { font-weight: 900; color: var(--emerald-dark); background: #f8f1de; position: sticky; top: 0; }
 
-  /* ===== TAB 2: Date-Managed Photo & Message Center (#17) ===== */
+  /* ===== TAB 2: Photo Notification Manager ===== */
   .pick-zone {
     border: 2px dashed var(--gold); border-radius: 14px; padding: 22px 14px;
     text-align: center; cursor: pointer; background: #fdfaf0;
@@ -267,27 +285,47 @@
   .hist-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .hist-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--line-strong); background: #f5f5f5; flex-shrink: 0; }
 
-  /* ===== TAB 3: Period Timetable ===== */
-  .tt-scroll { overflow-x: auto; margin-top: 10px; }
-  table.tt-tbl { width: 100%; border-collapse: collapse; text-align: center; min-width: 460px; }
-  table.tt-tbl th, table.tt-tbl td { border: 1.5px solid #3c4f44; padding: 8px 4px; font-size: 14px; font-weight: 800; }
-  table.tt-tbl th { background: var(--emerald-dark); color: #fffdf7; cursor: pointer; }
-  table.tt-tbl td.period-hdr { background: var(--emerald); color: #fffdf7; font-weight: 900; width: 44px; font-size: 14px; }
-  table.tt-tbl td.row-hdr { background: #f5eedc; font-weight: 800; cursor: pointer; width: 88px; }
-  table.tt-tbl td.tt-cell { cursor: pointer; background: #fff; }
-  table.tt-tbl td.tt-cell:hover { background: var(--gold-soft); }
-  table.tt-tbl tr.period-end td { border-bottom: 3px solid var(--emerald-dark); }
-
-  /* ===== TAB 4: Habits, Location Weather & Exit Password ===== */
-  .hab-card { border-bottom: 1px solid var(--line); padding: 12px 0; }
-  .hab-card:last-child { border-bottom: none; }
-  .hab-dots { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-  .h-dot {
-    width: 28px; height: 28px; border: 1.5px solid var(--emerald); border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 900; cursor: pointer; background: #fff;
+  /* ===== TAB 3: Redesigned Elegant Hyrule Academy Timetable ===== */
+  .today-course-strip {
+    background: linear-gradient(135deg, #f9f3e1 0%, #eef7f1 100%);
+    border: 1.5px solid var(--line-strong); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
-  .h-dot.on { background: var(--emerald); color: #fff; border-color: var(--gold); }
+  .tt-scroll { overflow-x: auto; border-radius: 13px; border: 2px solid var(--emerald-dark); background: #fff; }
+  table.tt-tbl { width: 100%; border-collapse: collapse; text-align: center; min-width: 500px; }
+  table.tt-tbl th {
+    background: var(--emerald-dark); color: #fffdf7; padding: 11px 6px;
+    font-size: 14px; font-weight: 900; border-right: 1px solid rgba(255,255,255,0.16);
+    cursor: pointer;
+  }
+  table.tt-tbl th.is-today-col {
+    background: var(--gold); color: #2b1d00;
+  }
+  table.tt-tbl td {
+    border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+    padding: 10px 6px; font-size: 14px; font-weight: 800;
+  }
+  table.tt-tbl td.period-hdr {
+    background: #f3ecda; color: var(--emerald-dark); font-weight: 900;
+    width: 52px; font-size: 13.5px; border-right: 2px solid var(--line-strong);
+  }
+  table.tt-tbl td.row-hdr {
+    background: #faf6eb; color: #4a3f28; font-weight: 800;
+    cursor: pointer; width: 92px; border-right: 1.5px solid var(--line-strong);
+  }
+  table.tt-tbl td.tt-cell { cursor: pointer; background: #fff; }
+  table.tt-tbl td.tt-cell.is-today-col { background: #fffbeb; }
+  table.tt-tbl td.tt-cell:hover { background: var(--emerald-soft); }
+  .tt-pill {
+    display: inline-block; padding: 3px 10px; border-radius: 8px;
+    background: #f4efe2; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 800;
+  }
+  table.tt-tbl td.is-today-col .tt-pill {
+    background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark);
+  }
+  table.tt-tbl tr.period-end td { border-bottom: 2.5px solid var(--emerald-dark); }
+
   .mascot-banner {
     display: flex; align-items: center; gap: 14px;
     background: linear-gradient(135deg, #fdf8ea 0%, #eff8f2 100%);
@@ -308,17 +346,17 @@
         </h1>
         <div class="hdr-sub">
           <span id="syncStatusText">齐伊苒的海拉鲁修行日历 · 云端同步</span>
-          <span id="headerWeatherFest" class="wx-pill-top" onclick="switchPane(4)" title="点击自定义位置与天气">📍 设置位置与天气</span>
+          <span id="headerWeatherFest" class="wx-pill-top" onclick="switchPane(4)" title="点击自定义位置与天气">设置位置与天气</span>
         </div>
       </div>
     </div>
     <div class="hdr-actions" id="topActions" style="display:none;">
       <select id="roleSelect" class="btn-sm" onchange="changeRole(this.value)">
-        <option value="爸爸">🛡 爸爸</option>
-        <option value="妈妈">🧚 妈妈</option>
+        <option value="爸爸">爸爸</option>
+        <option value="妈妈">妈妈</option>
       </select>
       <button class="btn-sm gold" id="btnRefresh" onclick="syncAll(true)">↻ 立即刷新</button>
-      <button class="btn-sm" onclick="resetPin()">🔒 锁屏</button>
+      <button class="btn-sm" onclick="resetPin()">锁屏</button>
     </div>
   </div>
 
@@ -328,7 +366,7 @@
   <div id="pinGate" class="card">
     <img src="icon-192.png" alt="Crest" style="width:72px;height:72px;border-radius:16px;margin-bottom:8px;border:2px solid var(--gold);" />
     <div style="font-size:19px;font-weight:900;color:var(--emerald-dark);">开启海拉鲁家长管家</div>
-    <div style="font-size:13px;color:var(--sub);margin-top:5px;">请输入家庭守护口令（输入一次自动记住，可维护齐伊苒的任务、位置天气、通知图片与退出密码）</div>
+    <div style="font-size:13px;color:var(--sub);margin-top:5px;">请输入家庭守护口令（输入一次自动记住，可维护齐伊苒的任务、习惯心之容器、课表、位置天气与通知图片）</div>
     <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="12" placeholder="••••" />
     <button class="primary-btn" onclick="verifyAndEnter()">▲ 进入管理中心</button>
   </div>
@@ -341,7 +379,7 @@
       </button>
       <button class="nav-tab" onclick="switchPane(1)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L5 8v8l7 6 7-6V8l-7-6zm0 3.2L16.5 9v6L12 18.8 7.5 15V9L12 5.2z"/></svg>
-        用时图鉴
+        统计与心之容器
       </button>
       <button class="nav-tab" onclick="switchPane(2)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
@@ -352,18 +390,18 @@
         学院课表
       </button>
       <button class="nav-tab" onclick="switchPane(4)">
-        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
         位置与设置
       </button>
     </div>
 
-    <!-- PANE 0: Calendar & Elegant Quest Tasks -->
+    <!-- PANE 0: Calendar, Reorderable Quest Tasks & Habit Tags -->
     <div class="pane active" id="pane-0">
       <div class="mascot-banner">
         <img src="zelda-mascot.png" alt="Young Hero Ocarina" />
         <div>
-          <div style="font-size:15px;font-weight:900;color:var(--emerald-dark);">🧚 精灵娜薇提醒：吹响时之笛，开启今日修行吧！</div>
-          <div style="font-size:12.5px;color:var(--sub);margin-top:2px;">齐伊苒在 N10 点击任意任务即可开启 25 分钟时之笛番茄专注；点选日历日期可提前排期或查阅当天的通知图片。</div>
+          <div style="font-size:15px;font-weight:900;color:var(--emerald-dark);">精灵娜薇提醒：任务支持 ↑↓ 自由调序，打上「♥ 好习惯」标签即可自动积攒心之容器！</div>
+          <div style="font-size:12.5px;color:var(--sub);margin-top:2px;">齐伊苒在 N10 完成带有「♥ 习惯」标签的任务时，无需二次打卡，统计图鉴页的心之容器会自动点亮。</div>
         </div>
       </div>
 
@@ -379,7 +417,7 @@
             <tbody id="calBody"></tbody>
           </table>
           <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);">
-            <span>含节日/节气与完成徽记</span>
+            <span>含节气/节日与通知标记</span>
             <button class="btn-sm" onclick="jumpToday()">回到今天</button>
           </div>
         </div>
@@ -392,7 +430,7 @@
                 <div style="font-size:12px;color:var(--sub);margin-top:2px;" id="selDateFestLine"></div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn-sm gold" id="btnDayPhotosJump" style="display:none;" onclick="jumpToDatePhotos(selDate)">🦉 查看当日通知图</button>
+                <button class="btn-sm gold" id="btnDayPhotosJump" style="display:none;" onclick="jumpToDatePhotos(selDate)">查看当日通知图</button>
                 <button class="btn-sm dark" onclick="openTaskEditor(null)">+ 新增任务</button>
               </div>
             </div>
@@ -402,12 +440,17 @@
 
             <div class="form-box" id="taskFormBox" style="display:none;">
               <div style="font-size:15px;font-weight:900;margin-bottom:6px;color:var(--emerald-dark);" id="taskFormTitle">新增修行任务</div>
-              <input type="text" id="tfTitle" class="txt-in" placeholder="例如：背诵语文第6课古诗 / 周六钢琴练习" />
+              <input type="text" id="tfTitle" class="txt-in" placeholder="例如：背诵语文第6课古诗 / 课外静心阅读30分钟" />
+
+              <div class="field-lbl">好习惯养成标签（开启后，每次完成该任务都会在统计页点亮一颗心之容器 ♥）：</div>
+              <div class="chip-row">
+                <button class="chip" id="tfHabitToggle" onclick="toggleTaskFormHabit()">♡ 普通任务（点击可设为 ♥ 好习惯）</button>
+              </div>
 
               <div class="field-lbl">任务类型：</div>
               <div class="chip-row">
-                <button class="chip active" id="tfTypeOnce" onclick="setTaskFormType('once')">📜 一次性任务（指定日期）</button>
-                <button class="chip" id="tfTypeRecur" onclick="setTaskFormType('recurring')">🔁 周期性任务（按周重复）</button>
+                <button class="chip active" id="tfTypeOnce" onclick="setTaskFormType('once')">一次性任务（指定日期）</button>
+                <button class="chip" id="tfTypeRecur" onclick="setTaskFormType('recurring')">周期性任务（按周重复）</button>
               </div>
 
               <div id="tfOnceArea">
@@ -435,7 +478,7 @@
 
           <div class="card">
             <div class="sec-hdr" style="margin-bottom:8px;">
-              <span class="sec-title" style="font-size:14.5px;">🔁 全部周期性任务总览（含累计总耗时）</span>
+              <span class="sec-title" style="font-size:14.5px;">全部周期性任务总览（支持 ↑↓ 排序与习惯标签切换）</span>
               <span style="font-size:12px;color:var(--sub);" id="recurCountLbl"></span>
             </div>
             <div class="quest-list" id="allRecurList"></div>
@@ -444,11 +487,22 @@
       </div>
     </div>
 
-    <!-- PANE 1: Analytics & Scrollable Multi-Task Rankings -->
+    <!-- PANE 1: Heart Container Habit Sanctuary + Task Duration Analytics -->
     <div class="pane" id="pane-1">
       <div class="card">
         <div class="sec-hdr">
-          <span class="sec-title">💎 齐伊苒学习任务用时图鉴</span>
+          <div>
+            <span class="sec-title" style="color:var(--heart);">♥ 心之容器 · 好习惯集结殿堂（21天一轮）</span>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px;">所有带「♥ 习惯」标签的任务，在日历中打勾或完成番茄计时后自动点亮心之容器，无需重复打卡</div>
+          </div>
+          <button class="btn-sm" onclick="switchPane(0)">去管理习惯标签</button>
+        </div>
+        <div class="heart-sanctuary-list" id="heartSanctuaryBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-hdr">
+          <span class="sec-title">齐伊苒学习任务用时图鉴</span>
           <div class="chip-row">
             <button class="chip active" id="rng-week" onclick="setReportRange('week')">本周</button>
             <button class="chip" id="rng-month" onclick="setReportRange('month')">本月</button>
@@ -470,13 +524,13 @@
 
         <div class="charts-grid">
           <div class="card" style="margin-bottom:0;">
-            <div class="sec-title" style="font-size:14px;margin-bottom:8px;" id="barChartTitle">📈 每日用时柱状图 & 趋势折线图</div>
+            <div class="sec-title" style="font-size:14px;margin-bottom:8px;" id="barChartTitle">每日用时柱状图 & 趋势折线图</div>
             <div id="svgBarChartBox"></div>
             <div id="svgLineChartBox" style="margin-top:12px;"></div>
           </div>
 
           <div class="card" style="margin-bottom:0;">
-            <div class="sec-title" style="font-size:14px;margin-bottom:8px;">🍩 各项任务用时占比与排行（可滚动）</div>
+            <div class="sec-title" style="font-size:14px;margin-bottom:8px;">各项任务用时占比与排行（可滚动）</div>
             <div id="svgDonutBox" style="text-align:center;margin-bottom:10px;"></div>
             <div class="rank-scroll-box" id="taskRankBars"></div>
           </div>
@@ -484,32 +538,31 @@
       </div>
 
       <div class="card">
-        <div class="sec-title" style="font-size:15px;margin-bottom:10px;">📜 每日用时明细报表（支持上下滚动查阅全部历史）</div>
+        <div class="sec-title" style="font-size:15px;margin-bottom:10px;">每日用时明细报表（支持上下滚动查阅全部历史）</div>
         <div class="rep-scroll-box">
           <table class="rep-tbl" id="dailyReportTable"></table>
         </div>
       </div>
     </div>
 
-    <!-- PANE 2: Date-Based Photo Notification Sender & Manager (#17) -->
+    <!-- PANE 2: Date-Based Photo Notification Sender & Manager -->
     <div class="pane" id="pane-2">
       <div class="card">
         <div class="sec-hdr">
-          <span class="sec-title">🦉 猫头鹰信箱 · 投递通知图片与信息到 N10</span>
+          <span class="sec-title">猫头鹰信箱 · 投递通知图片与信息到 N10</span>
         </div>
         <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
         <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-          <div style="font-size:34px;margin-bottom:4px;">📜</div>
-          <div style="font-size:16px;font-weight:900;color:var(--emerald-dark);">点击选择老师图片 / 直接拍照</div>
+          <div style="font-size:17px;font-weight:900;color:var(--emerald-dark);">点击选择老师图片 / 直接拍照</div>
           <div style="font-size:12px;color:var(--sub);margin-top:4px;">支持微信复制图片后按 Cmd+V 粘贴，N10 收到后会自动开启手写笔涂鸦方便伊苒直接批注作答</div>
         </div>
 
         <div id="previewArea" style="display:none;margin-top:12px;">
           <div class="field-lbl">墨水屏清晰度增强：</div>
           <div class="chip-row">
-            <button class="chip active" id="flt-doc" onclick="setFilter('doc')">📄 文档漂白增强</button>
-            <button class="chip" id="flt-gray" onclick="setFilter('gray')">🖼️ 原图灰阶</button>
-            <button class="chip" id="flt-board" onclick="setFilter('board')">⬛ 黑板反色</button>
+            <button class="chip active" id="flt-doc" onclick="setFilter('doc')">文档漂白增强</button>
+            <button class="chip" id="flt-gray" onclick="setFilter('gray')">原图灰阶</button>
+            <button class="chip" id="flt-board" onclick="setFilter('board')">黑板反色</button>
             <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
           </div>
           <div class="canvas-box">
@@ -534,13 +587,13 @@
             <input type="text" id="noteInput" class="txt-in" maxlength="120" placeholder="给伊苒留句话（显示在图片上方信息栏）..." />
           </div>
         </div>
-        <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">🚀 投递到齐伊苒的 N10（自动弹出并默认开启涂鸦）</button>
+        <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">▲ 投递到齐伊苒的 N10（自动弹出并默认开启涂鸦）</button>
       </div>
 
       <div class="card">
         <div class="sec-hdr">
           <div>
-            <span class="sec-title">📅 按日期查看通知图片与信息（默认显示今天）</span>
+            <span class="sec-title">按日期查看通知图片与信息（默认显示今天）</span>
             <div style="font-size:12px;color:var(--sub);margin-top:2px;">点击下方日期胶囊或选择任意日期，查看当天的图片和留言</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
@@ -554,47 +607,52 @@
       </div>
     </div>
 
-    <!-- PANE 3: Period Timetable & Subject Management -->
+    <!-- PANE 3: Redesigned Elegant Hyrule Academy Timetable -->
     <div class="pane" id="pane-3">
       <div class="card">
         <div class="sec-hdr">
           <div>
-            <div class="sec-title">🛡 海拉鲁学院 · 科目库维护</div>
-            <div style="font-size:12px;color:var(--sub);">先点选下方一个科目，再点击课表格子即可填入</div>
+            <div class="sec-title">海拉鲁学院 · 齐伊苒的课程表</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px;">按上午 / 下午 / 晚上分段展示，自动高亮今日课程；点右上角【编辑排课】可维护科目与行列</div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn-sm dark" onclick="addSubject()">+ 新增科目</button>
-            <button class="btn-sm" onclick="renameSubject()">✎ 修改科目</button>
-            <button class="btn-sm danger" onclick="deleteSubject()">🗑 删除科目</button>
-          </div>
-        </div>
-        <div class="chip-row" id="subjChips"></div>
-      </div>
-
-      <div class="card">
-        <div class="sec-hdr">
-          <div>
-            <div class="sec-title">📖 齐伊苒的课程表（按上午 / 下午 / 晚上分段）</div>
-            <div style="font-size:12px;color:var(--sub);">点击节次名可改名或删除行；点击星期表头可修改列名</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn-sm dark" onclick="openAddRowBox()">+ 新增一行(早/中/晚)</button>
-            <button class="btn-sm" onclick="addTtCol()">+ 加一列</button>
-            <button class="btn-sm" onclick="removeTtCol()">- 删末列</button>
-          </div>
+          <button class="btn-sm dark" id="btnToggleTtEdit" onclick="toggleTtEditDrawer()">✎ 编辑排课</button>
         </div>
 
-        <div class="form-box" id="addRowBox" style="display:none;margin-bottom:10px;">
-          <div style="font-size:14px;font-weight:900;margin-bottom:6px;color:var(--emerald-dark);">新增课表行（请选择所属时段）：</div>
-          <div class="chip-row" style="margin-bottom:8px;">
-            <button class="chip active" id="prd-am" onclick="selectNewRowPeriod('上午')">🌅 上午</button>
-            <button class="chip" id="prd-pm" onclick="selectNewRowPeriod('下午')">☀️ 下午</button>
-            <button class="chip" id="prd-ev" onclick="selectNewRowPeriod('晚上')">🌙 晚上</button>
+        <div class="today-course-strip" id="todayCourseBanner"></div>
+
+        <!-- Collapsible Edit Drawer -->
+        <div class="form-box" id="ttEditDrawer" style="display:none;margin-bottom:14px;margin-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="font-size:14px;font-weight:900;color:var(--emerald-dark);">1. 点选科目画笔（再点下方课表格子即可填入）：</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-sm dark" onclick="addSubject()">+ 新增科目</button>
+              <button class="btn-sm" onclick="renameSubject()">✎ 改科目名</button>
+              <button class="btn-sm danger" onclick="deleteSubject()">删科目</button>
+            </div>
           </div>
-          <input type="text" id="newRowNameInput" class="txt-in" placeholder="节次名称（如：第5节 / 早读 / 晚间阅读）" />
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
-            <button class="btn-sm" onclick="document.getElementById('addRowBox').style.display='none'">取消</button>
-            <button class="btn-sm dark" onclick="confirmAddTtRow()">确定新增行</button>
+          <div class="chip-row" id="subjChips" style="margin-bottom:12px;"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px dashed var(--line-strong);padding-top:10px;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--sub);">2. 行列结构调整（点击表格节次名或星期表头也可改名/删行）：</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-sm dark" onclick="openAddRowBox()">+ 新增一行(选早/中/晚)</button>
+              <button class="btn-sm" onclick="addTtCol()">+ 加一列</button>
+              <button class="btn-sm" onclick="removeTtCol()">- 删末列</button>
+            </div>
+          </div>
+
+          <div id="addRowBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong);">
+            <div style="font-size:13.5px;font-weight:900;margin-bottom:6px;color:var(--emerald-dark);">选择新行所属时段：</div>
+            <div class="chip-row" style="margin-bottom:8px;">
+              <button class="chip active" id="prd-am" onclick="selectNewRowPeriod('上午')">上午</button>
+              <button class="chip" id="prd-pm" onclick="selectNewRowPeriod('下午')">下午</button>
+              <button class="chip" id="prd-ev" onclick="selectNewRowPeriod('晚上')">晚上</button>
+            </div>
+            <input type="text" id="newRowNameInput" class="txt-in" placeholder="节次名称（如：第5节 / 早读 / 晚间阅读）" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+              <button class="btn-sm" onclick="document.getElementById('addRowBox').style.display='none'">取消</button>
+              <button class="btn-sm dark" onclick="confirmAddTtRow()">确定新增行</button>
+            </div>
           </div>
         </div>
 
@@ -604,29 +662,29 @@
       </div>
     </div>
 
-    <!-- PANE 4: Custom Location Weather (#15), Exit Password (#16), Habits & Profile -->
+    <!-- PANE 4: Custom Location Weather, Exit Password & Profile -->
     <div class="pane" id="pane-4">
       <div class="card">
         <div class="sec-hdr">
           <div>
-            <div class="sec-title">📍 自定义位置与实时天气设置</div>
+            <div class="sec-title">自定义位置与实时天气设置</div>
             <div style="font-size:12px;color:var(--sub);">根据设置的位置实时获取当地天气与温度，同步显示在 N10 台历与表盘上</div>
           </div>
           <span class="stat-pill" id="liveWeatherPreviewPill">正在读取天气...</span>
         </div>
         <div class="field-lbl">常用城市一键选择：</div>
         <div class="chip-row" id="quickCityChips" style="margin-bottom:8px;"></div>
-        <div class="field-lbl">自定义位置（支持任意城市、区县名，例如：北京市海淀区 / 上海 / 杭州 / 苏州）：</div>
+        <div class="field-lbl">自定义位置（支持任意城市、区县名，例如：合肥 / 北京市海淀区 / 上海 / 苏州）：</div>
         <div style="display:flex;gap:8px;">
           <input type="text" id="cfgWeatherCity" class="txt-in" placeholder="输入所在城市或区县名称..." />
-          <button class="btn-sm dark" style="white-space:nowrap;padding:0 16px;" onclick="saveWeatherLocationOnly()">📍 立即更新天气</button>
+          <button class="btn-sm dark" style="white-space:nowrap;padding:0 16px;" onclick="saveWeatherLocationOnly()">立即更新天气</button>
         </div>
       </div>
 
       <div class="card">
         <div class="sec-hdr">
           <div>
-            <div class="sec-title">🗝 N10 App 退出保护密码 & 个性化设置</div>
+            <div class="sec-title">N10 App 退出保护密码 & 个性化设置</div>
             <div style="font-size:12px;color:var(--sub);">N10 已开启防误关保护，点击退出或按返回键均需输入此密码才可退出到系统桌面</div>
           </div>
         </div>
@@ -640,21 +698,7 @@
         <input type="text" id="cfgCdTitle" class="txt-in" />
         <div class="field-lbl">倒计时目标日期：</div>
         <input type="date" id="cfgCdDate" class="txt-in" />
-        <button class="primary-btn" style="margin-top:14px;" onclick="saveProfileCountdownWeather()">💾 保存全部设置并同步到 N10</button>
-      </div>
-
-      <div class="card">
-        <div class="sec-hdr">
-          <div>
-            <div class="sec-title">❤️ 21天心之碎片好习惯墙</div>
-            <div style="font-size:12px;color:var(--sub);">实时同步齐伊苒在 N10 点亮的好习惯徽章</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-sm dark" onclick="addHabit()">+ 新增习惯</button>
-            <button class="btn-sm" onclick="resetAllHabitDays()">开启新一轮21天</button>
-          </div>
-        </div>
-        <div id="habitsEditorBox"></div>
+        <button class="primary-btn" style="margin-top:14px;" onclick="saveProfileCountdownWeather()">▲ 保存全部设置并同步到 N10</button>
       </div>
     </div>
   </div>
@@ -741,7 +785,7 @@ function getNextUpcomingFest(fromYmd) {
 
 var todayYMD = fmtYMD(new Date());
 var selDate = todayYMD;
-var photoFilterDate = todayYMD; // Default display TODAY's photos & info per Requirement #17!
+var photoFilterDate = todayYMD;
 var calYear = new Date().getFullYear();
 var calMonth = new Date().getMonth() + 1;
 
@@ -767,15 +811,17 @@ var state = {
       ],
       cells: []
     },
-    habits: [],
     pomo_stats: {}
   }
 };
 
 var selectedSubj = "语文";
+var ttEditMode = false;
 var newRowPeriod = "上午";
 var editingTaskId = null;
+var editingTaskSortOrder = 100;
 var tfType = "once";
+var tfIsHabit = false;
 var tfRecurDays = [1,2,3,4,5];
 var reportRange = "week";
 
@@ -840,9 +886,18 @@ function resetPin() {
 }
 
 /* ====== Cloud Sync ====== */
+function sortTasksArray(arr) {
+  arr.sort(function(a, b) {
+    var sa = Number(a.sort_order ?? 100), sb = Number(b.sort_order ?? 100);
+    if (sa !== sb) return sa - sb;
+    return String(a.id).localeCompare(String(b.id));
+  });
+  return arr;
+}
+
 function applyPlannerSnapshot(pl) {
   if (!pl) return;
-  state.tasks = pl.tasks || [];
+  state.tasks = sortTasksArray(pl.tasks || []);
   state.task_catalog = pl.task_catalog || {};
   state.tasks.forEach(function(t) { state.task_catalog[t.id] = t.title; });
   state.completionsList = pl.completions || [];
@@ -855,7 +910,6 @@ function applyPlannerSnapshot(pl) {
     if (pl.config.profile) state.config.profile = pl.config.profile;
     if (pl.config.countdown) state.config.countdown = pl.config.countdown;
     if (pl.config.timetable) state.config.timetable = pl.config.timetable;
-    if (pl.config.habits) state.config.habits = pl.config.habits;
     if (pl.config.pomo_stats) state.config.pomo_stats = pl.config.pomo_stats;
     if (pl.config.weather) state.config.weather = pl.config.weather;
     if (pl.config.security) state.config.security = pl.config.security;
@@ -880,7 +934,7 @@ async function syncAll(manual) {
     var now = new Date();
     document.getElementById("syncStatusText").textContent =
       "齐伊苒的小计划 · 已同步 " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-    if (manual) showToast("✅ 已同步最新计划、位置天气与通知图片");
+    if (manual) showToast("已同步最新计划、心之容器、课表与通知图片");
     return true;
   } catch (e) {
     showToast("网络同步失败：" + e.message, true);
@@ -907,13 +961,13 @@ async function pushMutations(mutations, toastMsg) {
   }
 }
 
-/* ====== Task Helpers ====== */
+/* ====== Task Helpers & Reordering ====== */
 function tasksForDate(ymd) {
   var wd = isoWeekday(ymd);
-  return state.tasks.filter(function(t) {
+  return sortTasksArray(state.tasks.filter(function(t) {
     if (t.task_type === "once") return t.target_date === ymd;
     return (t.recur_days || []).indexOf(wd) >= 0;
-  });
+  }));
 }
 function photosForDate(ymd) {
   return (state.messages || []).filter(function(m) { return msgDateOf(m) === ymd; });
@@ -925,6 +979,11 @@ function getTaskTotalSecAllTime(taskId) {
   state.completionsList.forEach(function(c) { if (c.task_id === taskId) sum += Number(c.duration_sec || 0); });
   return sum;
 }
+function getTaskTotalDoneCount(taskId) {
+  var cnt = 0;
+  state.completionsList.forEach(function(c) { if (c.task_id === taskId && c.is_done) cnt++; });
+  return cnt;
+}
 function formatRecurLabel(days) {
   if (!days || !days.length) return "未设周期";
   var s = days.slice().sort().join(",");
@@ -935,11 +994,29 @@ function formatRecurLabel(days) {
   return "每周" + days.slice().sort().map(function(d){ return names[d]; }).join("、");
 }
 
+function moveTaskInList(subList, idx, delta) {
+  var targetIdx = idx + delta;
+  if (targetIdx < 0 || targetIdx >= subList.length) return;
+  // Normalize global sort_order first so every active task has distinct ascending sort_order
+  sortTasksArray(state.tasks);
+  state.tasks.forEach(function(t, i) { t.sort_order = (i + 1) * 10; });
+
+  var taskA = subList[idx], taskB = subList[targetIdx];
+  var tmp = taskA.sort_order;
+  taskA.sort_order = taskB.sort_order;
+  taskB.sort_order = tmp;
+  sortTasksArray(state.tasks);
+  renderDayTasks();
+
+  var orders = state.tasks.map(function(t) { return { id: t.id, sort_order: t.sort_order }; });
+  pushMutations([{ op: "reorder_tasks", orders: orders }], "▲ 已调整任务顺序并同步");
+}
+
 /* ====== Header Weather & Festival ====== */
 function renderHeaderWeather() {
   var wx = state.live_weather;
   var festTxt = getNextUpcomingFest(todayYMD);
-  var wxTxt = wx ? ("📍 " + wx.city_display + " · " + wx.desc + " " + wx.temp_now + "°C (" + wx.temp_min + "~" + wx.temp_max + "°C)") : "📍 点击设置位置与天气";
+  var wxTxt = wx ? (wx.city_display + " · " + wx.desc + " " + wx.temp_now + "°C (" + wx.temp_min + "~" + wx.temp_max + "°C)") : "点击设置位置与天气";
   document.getElementById("headerWeatherFest").textContent = [wxTxt, festTxt].filter(Boolean).join("  |  ");
   var pill = document.getElementById("liveWeatherPreviewPill");
   if (pill) {
@@ -949,7 +1026,7 @@ function renderHeaderWeather() {
   }
 }
 
-/* ====== Calendar & Elegant Quest Tasks ====== */
+/* ====== Calendar & Reorderable Quest Tasks ====== */
 function renderCalendar() {
   document.getElementById("calTitle").textContent = calYear + " 年 " + calMonth + " 月";
   var firstDow = new Date(calYear, calMonth - 1, 1).getDay();
@@ -970,10 +1047,10 @@ function renderCalendar() {
     });
 
     var dot = "";
-    if (dayTasks.length > 0 && doneCnt === dayTasks.length && ymd <= todayYMD) dot = "✓";
+    if (dayPhotos.length > 0) dot = "通知";
+    else if (dayTasks.length > 0 && doneCnt === dayTasks.length && ymd <= todayYMD) dot = "✓";
     else if (doneCnt > 0) dot = doneCnt + "/" + dayTasks.length;
     else if (hasOnce) dot = "●";
-    if (dayPhotos.length > 0) dot = (dot ? (dot + " ") : "") + "🦉";
 
     var cls = "day-cell" + (ymd === todayYMD ? " is-today" : "") + (ymd === selDate ? " is-sel" : "");
     html += '<td><div class="' + cls + '" onclick="selectDate(\'' + ymd + '\')">' +
@@ -1012,13 +1089,13 @@ function renderDayTasks() {
   var tag = selDate === todayYMD ? " · 今日修行" : (selDate > todayYMD ? " · 未来排期" : " · 历史记录");
   document.getElementById("selDateTitle").textContent = selDate + "（" + wkNames[isoWeekday(selDate)] + tag + "）";
   var fest = getFestivalForYMD(selDate);
-  document.getElementById("selDateFestLine").textContent = fest ? ("✨ 节日/节气：" + fest) : "点击菱形徽章可切换完成状态，也可补录或调整任务用时";
+  document.getElementById("selDateFestLine").textContent = fest ? ("节日/节气：" + fest) : "支持 ↑↓ 调整顺序；带「♥ 习惯」标签的任务完成后自动点亮心之容器";
 
   var dayPhotos = photosForDate(selDate);
   var jumpBtn = document.getElementById("btnDayPhotosJump");
   if (dayPhotos.length > 0) {
     jumpBtn.style.display = "inline-block";
-    jumpBtn.textContent = "🦉 当日通知图(" + dayPhotos.length + ")";
+    jumpBtn.textContent = "当日通知图(" + dayPhotos.length + ")";
   } else {
     jumpBtn.style.display = "none";
   }
@@ -1030,18 +1107,19 @@ function renderDayTasks() {
 
   document.getElementById("dayStatStrip").innerHTML =
     '<span class="stat-pill">▲ 修行进度：' + doneCnt + ' / ' + list.length + '</span>' +
-    '<span class="stat-pill">⏱ 当日专注：' + fmtDur(dayTotalSec) + '</span>';
+    '<span class="stat-pill">当日专注：' + fmtDur(dayTotalSec) + '</span>';
 
   var box = document.getElementById("dayTaskList");
   if (list.length === 0) {
     box.innerHTML = '<div style="padding:18px 8px;color:var(--sub);font-size:14px;text-align:center;">这一天还没有安排修行任务，点击右上角【+ 新增任务】添加吧！</div>';
   } else {
     box.innerHTML = "";
-    list.forEach(function(t) {
+    list.forEach(function(t, idx) {
       var comp = getComp(t.id, selDate);
       var done = Boolean(comp && comp.is_done);
       var sec = comp ? Number(comp.duration_sec || 0) : 0;
       var allSec = getTaskTotalSecAllTime(t.id);
+      var habHearts = t.is_habit ? getTaskTotalDoneCount(t.id) : 0;
 
       var row = document.createElement("div");
       row.className = "task-item" + (done ? " done" : "");
@@ -1049,7 +1127,8 @@ function renderDayTasks() {
       var badgeHtml = t.task_type === "once"
         ? '<span class="badge once">单次 · ' + t.target_date + '</span>'
         : '<span class="badge recur">' + formatRecurLabel(t.recur_days) + '</span>';
-      var durHtml = sec > 0 ? '<span class="badge dur">⏱ ' + fmtDur(sec) + '</span>' : '';
+      var habitHtml = t.is_habit ? ('<span class="badge habit">♥ 好习惯 · 已集' + habHearts + '心</span>') : '';
+      var durHtml = sec > 0 ? '<span class="badge dur">用时 ' + fmtDur(sec) + '</span>' : '';
       var totalHtml = allSec > 0 ? '<span class="badge">累计 ' + fmtDur(allSec) + '</span>' : '';
       var whoHtml = done && comp ? '<span class="badge done-who">✓ ' + escapeHtml(comp.updated_by || "已完成") + '</span>' : '';
 
@@ -1057,7 +1136,7 @@ function renderDayTasks() {
         '<div class="t-chk"><span>' + (done ? '✓' : '') + '</span></div>' +
         '<div class="t-body">' +
           '<div class="t-title">' + escapeHtml(t.title) + '</div>' +
-          '<div class="t-meta">' + badgeHtml + durHtml + totalHtml + whoHtml + '</div>' +
+          '<div class="t-meta">' + habitHtml + badgeHtml + durHtml + totalHtml + whoHtml + '</div>' +
         '</div>' +
         '<div class="t-actions"></div>';
 
@@ -1065,8 +1144,19 @@ function renderDayTasks() {
       row.querySelector(".t-body").onclick = function() { toggleCompletion(t.id, selDate, !done); };
 
       var acts = row.querySelector(".t-actions");
+
+      var bUp = document.createElement("button");
+      bUp.className = "btn-icon"; bUp.textContent = "↑"; bUp.title = "上移";
+      bUp.disabled = (idx === 0);
+      bUp.onclick = function() { moveTaskInList(list, idx, -1); };
+
+      var bDn = document.createElement("button");
+      bDn.className = "btn-icon"; bDn.textContent = "↓"; bDn.title = "下移";
+      bDn.disabled = (idx === list.length - 1);
+      bDn.onclick = function() { moveTaskInList(list, idx, 1); };
+
       var btnDur = document.createElement("button");
-      btnDur.className = "btn-sm"; btnDur.textContent = "⏱用时";
+      btnDur.className = "btn-sm"; btnDur.textContent = "用时";
       btnDur.onclick = function() { editTaskDuration(t, selDate, sec); };
 
       var btnEdit = document.createElement("button");
@@ -1077,31 +1167,43 @@ function renderDayTasks() {
       btnDel.className = "btn-sm danger"; btnDel.textContent = "删";
       btnDel.onclick = function() { removeTask(t); };
 
+      acts.appendChild(bUp); acts.appendChild(bDn);
       acts.appendChild(btnDur); acts.appendChild(btnEdit); acts.appendChild(btnDel);
       box.appendChild(row);
     });
   }
 
-  var recurTasks = state.tasks.filter(function(t) { return t.task_type === "recurring"; });
+  var recurTasks = sortTasksArray(state.tasks.filter(function(t) { return t.task_type === "recurring"; }));
   document.getElementById("recurCountLbl").textContent = "共 " + recurTasks.length + " 项";
   var rBox = document.getElementById("allRecurList");
   rBox.innerHTML = "";
-  recurTasks.forEach(function(t) {
+  recurTasks.forEach(function(t, rIdx) {
     var allSec = getTaskTotalSecAllTime(t.id);
+    var habHearts = t.is_habit ? getTaskTotalDoneCount(t.id) : 0;
     var r = document.createElement("div");
     r.className = "task-item";
+    var habBadge = t.is_habit ? ('<span class="badge habit">♥ 好习惯 · 已集' + habHearts + '心</span>') : '';
     r.innerHTML =
       '<div class="t-body" style="cursor:default;">' +
         '<div class="t-title" style="font-size:14.5px;">' + escapeHtml(t.title) + '</div>' +
-        '<div class="t-meta"><span class="badge recur">' + formatRecurLabel(t.recur_days) + '</span>' +
+        '<div class="t-meta">' + habBadge + '<span class="badge recur">' + formatRecurLabel(t.recur_days) + '</span>' +
         '<span class="badge">历史总耗时：' + fmtDur(allSec) + '</span></div>' +
       '</div><div class="t-actions"></div>';
     var acts = r.querySelector(".t-actions");
+
+    var bUp = document.createElement("button");
+    bUp.className = "btn-icon"; bUp.textContent = "↑"; bUp.disabled = (rIdx === 0);
+    bUp.onclick = function() { moveTaskInList(recurTasks, rIdx, -1); };
+
+    var bDn = document.createElement("button");
+    bDn.className = "btn-icon"; bDn.textContent = "↓"; bDn.disabled = (rIdx === recurTasks.length - 1);
+    bDn.onclick = function() { moveTaskInList(recurTasks, rIdx, 1); };
+
     var eBtn = document.createElement("button"); eBtn.className = "btn-sm"; eBtn.textContent = "编辑";
     eBtn.onclick = function() { openTaskEditor(t); };
     var dBtn = document.createElement("button"); dBtn.className = "btn-sm danger"; dBtn.textContent = "删";
     dBtn.onclick = function() { removeTask(t); };
-    acts.appendChild(eBtn); acts.appendChild(dBtn);
+    acts.appendChild(bUp); acts.appendChild(bDn); acts.appendChild(eBtn); acts.appendChild(dBtn);
     rBox.appendChild(r);
   });
 }
@@ -1120,16 +1222,34 @@ function editTaskDuration(task, ymd, curSec) {
     task_id: task.id, done_date: ymd,
     is_done: mins > 0 ? true : isTaskDone(task.id, ymd),
     set_duration_sec: mins * 60, updated_by: curRole
-  }], "✅ 已记录用时 " + mins + " 分钟");
+  }], "已记录用时 " + mins + " 分钟");
 }
 
-/* ====== Task Editor ====== */
+/* ====== Task Editor with Habit Tag ====== */
+function renderHabitToggleBtn() {
+  var btn = document.getElementById("tfHabitToggle");
+  if (tfIsHabit) {
+    btn.className = "chip heart-on";
+    btn.textContent = "♥ 已标记为「好习惯」（每次完成自动集齐心之容器）";
+  } else {
+    btn.className = "chip";
+    btn.textContent = "♡ 普通任务（点击可标记为 ♥ 好习惯）";
+  }
+}
+function toggleTaskFormHabit() {
+  tfIsHabit = !tfIsHabit;
+  renderHabitToggleBtn();
+}
+
 function openTaskEditor(task) {
   editingTaskId = task ? task.id : null;
+  editingTaskSortOrder = task ? Number(task.sort_order ?? 100) : ((state.tasks.length + 1) * 10);
   document.getElementById("taskFormBox").style.display = "block";
-  document.getElementById("taskFormTitle").textContent = task ? "✏️ 编辑任务" : ("➕ 新增任务（日期：" + selDate + "）");
+  document.getElementById("taskFormTitle").textContent = task ? "✎ 编辑任务" : ("+ 新增任务（日期：" + selDate + "）");
   document.getElementById("tfTitle").value = task ? task.title : "";
   document.getElementById("tfDate").value = (task && task.target_date) ? task.target_date : selDate;
+  tfIsHabit = Boolean(task && task.is_habit);
+  renderHabitToggleBtn();
   tfRecurDays = (task && task.recur_days && task.recur_days.length) ? task.recur_days.slice() : [1,2,3,4,5,6,7];
   setTaskFormType(task ? task.task_type : "once");
 }
@@ -1174,17 +1294,94 @@ function saveTaskForm() {
       id: id, title: title, task_type: tfType,
       target_date: tfType === "once" ? tDate : null,
       recur_days: tfType === "recurring" ? tfRecurDays.slice().sort() : [],
-      sort_order: editingTaskId ? 50 : 100,
+      sort_order: editingTaskSortOrder,
+      is_habit: tfIsHabit,
       created_by: curRole, is_deleted: false
     }
-  }], "✅ 任务已同步到齐伊苒的 N10");
+  }], "任务已保存并同步到齐伊苒的 N10");
 }
 function removeTask(t) {
   if (!confirm("确定删除任务「" + t.title + "」吗？")) return;
   pushMutations([{ op: "delete_task", id: t.id }], "已删除任务");
 }
 
-/* ====== PANE 1: Analytics & Scrollable Multi-Task Rankings (#13 & #19) ====== */
+/* ====== PANE 1: Heart Container Habit Sanctuary + Analytics ====== */
+function computeHabitStats(task) {
+  var doneDatesMap = {};
+  var totalSec = 0;
+  state.completionsList.forEach(function(c) {
+    if (c.task_id === task.id) {
+      totalSec += Number(c.duration_sec || 0);
+      if (c.is_done) doneDatesMap[c.done_date] = true;
+    }
+  });
+  var totalHearts = Object.keys(doneDatesMap).length;
+  var roundNum = Math.floor(totalHearts / 21) + 1;
+  var inCycle = totalHearts % 21;
+  if (totalHearts > 0 && inCycle === 0) {
+    roundNum = Math.floor(totalHearts / 21);
+    inCycle = 21;
+  }
+  // Consecutive scheduled-day streak up to today
+  var streak = 0;
+  var cursor = parseYMD(todayYMD);
+  for (var back = 0; back < 120; back++) {
+    var dStr = fmtYMD(cursor);
+    var wd = cursor.getDay() === 0 ? 7 : cursor.getDay();
+    var scheduled = task.task_type === "once" ? (task.target_date === dStr) : ((task.recur_days || []).indexOf(wd) >= 0);
+    if (scheduled) {
+      if (doneDatesMap[dStr]) {
+        streak++;
+      } else {
+        if (dStr !== todayYMD) break;
+      }
+    }
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return {
+    totalHearts: totalHearts,
+    roundNum: roundNum,
+    inCycle: inCycle,
+    streak: streak,
+    doneToday: Boolean(doneDatesMap[todayYMD]),
+    totalSec: totalSec
+  };
+}
+
+function renderHeartSanctuary() {
+  var box = document.getElementById("heartSanctuaryBox");
+  var habitTasks = state.tasks.filter(function(t) { return Boolean(t.is_habit); });
+  if (!habitTasks.length) {
+    box.innerHTML = '<div style="padding:14px;color:var(--sub);font-size:13.5px;text-align:center;">还没有标记为「♥ 好习惯」的任务。在【冒险计划】编辑或新增任务时点亮「♥ 好习惯」标签，这里就会自动生成 21 颗心之容器收集墙！</div>';
+    return;
+  }
+  var html = "";
+  habitTasks.forEach(function(t) {
+    var st = computeHabitStats(t);
+    var heartsHtml = "";
+    for (var h = 1; h <= 21; h++) {
+      var filled = h <= st.inCycle;
+      heartsHtml += '<div class="zelda-heart-slot' + (filled ? ' filled' : '') + '">' + (filled ? '♥' : h) + '</div>';
+    }
+    var todayBadge = st.doneToday
+      ? '<span class="badge done-who">今日已点亮 ♥</span>'
+      : '<span class="badge">今日待收集</span>';
+    html +=
+      '<div class="heart-hab-row">' +
+        '<div class="hh-hdr">' +
+          '<div class="hh-title"><span>♥ ' + escapeHtml(t.title) + '</span>' + todayBadge + '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<span class="badge habit">第 ' + st.roundNum + ' 轮：' + st.inCycle + ' / 21 颗心</span>' +
+            '<span class="badge recur">累计 ' + st.totalHearts + ' 颗心 · 连续 ' + st.streak + ' 次</span>' +
+            (st.totalSec > 0 ? ('<span class="badge dur">累计专注 ' + fmtDur(st.totalSec) + '</span>') : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="hh-hearts-grid">' + heartsHtml + '</div>' +
+      '</div>';
+  });
+  box.innerHTML = html;
+}
+
 function setReportRange(rng) {
   reportRange = rng;
   ["week","month","year","custom"].forEach(function(k) {
@@ -1216,6 +1413,7 @@ function getRangeDates() {
 }
 
 function renderReports() {
+  renderHeartSanctuary();
   var rng = getRangeDates();
   var startYMD = rng.startYMD, endYMD = rng.endYMD;
 
@@ -1251,7 +1449,7 @@ function renderReports() {
 
   var buckets = [];
   if (reportRange === "year") {
-    document.getElementById("barChartTitle").textContent = "📈 " + rng.startObj.getFullYear() + "年 每月用时柱状图 & 趋势折线图（分钟）";
+    document.getElementById("barChartTitle").textContent = rng.startObj.getFullYear() + "年 每月用时柱状图 & 趋势折线图（分钟）";
     var yr = rng.startObj.getFullYear();
     for (var m = 1; m <= 12; m++) {
       var prefix = yr + "-" + pad(m), mSec = 0;
@@ -1259,7 +1457,7 @@ function renderReports() {
       buckets.push({ label: m + "月", mins: Math.round(mSec / 60) });
     }
   } else {
-    document.getElementById("barChartTitle").textContent = "📈 每日用时柱状图 & 趋势折线图（" + startYMD + " ~ " + endYMD + "）";
+    document.getElementById("barChartTitle").textContent = "每日用时柱状图 & 趋势折线图（" + startYMD + " ~ " + endYMD + "）";
     var cur = new Date(rng.startObj.getFullYear(), rng.startObj.getMonth(), rng.startObj.getDate()), guard = 0;
     while (cur <= rng.endObj && guard < 62) {
       var ymd = fmtYMD(cur);
@@ -1329,7 +1527,7 @@ function renderTaskDonutAndRank(byTaskSec, totalSec) {
   }).sort(function(a, b) { return b.sec - a.sec; });
 
   if (!items.length || totalSec <= 0) {
-    donutBox.innerHTML = '<div style="padding:20px;color:var(--sub);font-size:13px;">该时间范围内暂无计时记录（在 N10 点击任务开启时之笛番茄钟，或点“⏱用时”即可记录）</div>';
+    donutBox.innerHTML = '<div style="padding:20px;color:var(--sub);font-size:13px;">该时间范围内暂无计时记录（在 N10 点击任务开启时之笛番茄钟，或点“用时”即可记录）</div>';
     rankBox.innerHTML = "";
     return;
   }
@@ -1380,8 +1578,16 @@ function renderDailyReportTable(byDateItems, byDateSec) {
   tbl.innerHTML = html;
 }
 
-/* ====== PANE 3: Period Timetable ====== */
+/* ====== PANE 3: Redesigned Elegant Hyrule Academy Timetable ====== */
 var PERIOD_ORDER = { "上午": 1, "下午": 2, "晚上": 3 };
+function toggleTtEditDrawer() {
+  ttEditMode = !ttEditMode;
+  document.getElementById("ttEditDrawer").style.display = ttEditMode ? "block" : "none";
+  var btn = document.getElementById("btnToggleTtEdit");
+  btn.textContent = ttEditMode ? "✓ 完成排课" : "✎ 编辑排课";
+  renderTimetableEditor();
+}
+
 function normalizeTimetable() {
   var tt = state.config.timetable || {};
   if (!Array.isArray(tt.subjects) || !tt.subjects.length) tt.subjects = ["语文","数学","英语","体育","美术"];
@@ -1414,11 +1620,34 @@ function sortTimetableByPeriod(tt) {
 }
 function saveTimetableCloud(msg) {
   var tt = normalizeTimetable(); sortTimetableByPeriod(tt);
-  pushMutations([{ op: "set_config", key: "timetable", value: tt, updated_by: curRole }], msg || "✅ 课表已同步");
+  pushMutations([{ op: "set_config", key: "timetable", value: tt, updated_by: curRole }], msg || "课表已同步");
 }
+
 function renderTimetableEditor() {
   var tt = normalizeTimetable(); sortTimetableByPeriod(tt);
   if (tt.subjects.indexOf(selectedSubj) < 0 && selectedSubj !== "__CLEAR__") selectedSubj = tt.subjects[0] || "__CLEAR__";
+
+  var wkMap = ["周日","周一","周二","周三","周四","周五","周六"];
+  var todayColName = wkMap[new Date().getDay()];
+  var todayColIdx = tt.cols.indexOf(todayColName);
+
+  // Today's courses summary banner
+  var banner = document.getElementById("todayCourseBanner");
+  if (todayColIdx >= 0) {
+    var list = [];
+    for (var tr = 0; tr < tt.row_defs.length; tr++) {
+      var sv = (tt.cells[tr][todayColIdx] || "").trim();
+      if (sv) list.push(sv);
+    }
+    banner.innerHTML =
+      '<div style="font-size:13.5px;font-weight:900;color:var(--emerald-dark);">▲ 今日（' + todayColName + '）课程总览：' +
+      (list.length ? escapeHtml(list.join("  ·  ")) : "今日未排课") + '</div>' +
+      '<div style="font-size:12px;color:var(--sub);">' + (ttEditMode ? "当前为排课编辑模式：点击任意格子即可填入选中科目" : "点击右上角【✎ 编辑排课】可填课或增删行列") + '</div>';
+  } else {
+    banner.innerHTML =
+      '<div style="font-size:13.5px;font-weight:900;color:var(--emerald-dark);">▲ 今日（' + todayColName + '）休息无课表安排</div>' +
+      '<div style="font-size:12px;color:var(--sub);">可提前核对下周课程安排</div>';
+  }
 
   var sc = document.getElementById("subjChips"); sc.innerHTML = "";
   tt.subjects.forEach(function(s) {
@@ -1430,7 +1659,7 @@ function renderTimetableEditor() {
   });
   var clr = document.createElement("button");
   clr.className = "chip" + (selectedSubj === "__CLEAR__" ? " active" : "");
-  clr.textContent = "🧹 清空格子";
+  clr.textContent = "清空格子";
   clr.onclick = function() { selectedSubj = "__CLEAR__"; renderTimetableEditor(); };
   sc.appendChild(clr);
 
@@ -1441,7 +1670,11 @@ function renderTimetableEditor() {
 
   var tbl = document.getElementById("ttEditorTable");
   var html = "<thead><tr><th>时段</th><th>节次</th>";
-  for (var c = 0; c < tt.cols.length; c++) html += '<th onclick="renameTtCol(' + c + ')">' + escapeHtml(tt.cols[c]) + ' ✎</th>';
+  for (var c = 0; c < tt.cols.length; c++) {
+    var isT = (c === todayColIdx);
+    html += '<th class="' + (isT ? 'is-today-col' : '') + '" onclick="onTtColClick(' + c + ')">' +
+            escapeHtml(tt.cols[c]) + (isT ? ' ▲' : '') + (ttEditMode ? ' ✎' : '') + '</th>';
+  }
   html += "</tr></thead><tbody>";
 
   var renderedPeriod = {};
@@ -1454,20 +1687,31 @@ function renderTimetableEditor() {
       renderedPeriod[prd] = true;
       html += '<td class="period-hdr" rowspan="' + spans[prd] + '">' + escapeHtml(prd) + '</td>';
     }
-    html += '<td class="row-hdr" onclick="editOrDeleteTtRow(' + r + ')">' + escapeHtml(tt.row_defs[r].name) + ' ✎</td>';
+    html += '<td class="row-hdr" onclick="onTtRowClick(' + r + ')">' + escapeHtml(tt.row_defs[r].name) + (ttEditMode ? ' ✎' : '') + '</td>';
     for (var k = 0; k < tt.cols.length; k++) {
-      html += '<td class="tt-cell" onclick="paintTtCell(' + r + ',' + k + ')">' + escapeHtml(tt.cells[r][k] || "") + '</td>';
+      var val = (tt.cells[r][k] || "").trim();
+      var tdCls = "tt-cell" + (k === todayColIdx ? " is-today-col" : "");
+      var inner = val ? ('<span class="tt-pill">' + escapeHtml(val) + '</span>') : '<span style="color:#ccc;">—</span>';
+      html += '<td class="' + tdCls + '" onclick="onTtCellClick(' + r + ',' + k + ')">' + inner + '</td>';
     }
     html += "</tr>";
   }
   html += "</tbody>";
   tbl.innerHTML = html;
 }
-function paintTtCell(r, c) {
+function onTtCellClick(r, c) {
+  if (!ttEditMode) {
+    toggleTtEditDrawer();
+    showToast("已开启排课编辑模式，再次点击格子即可填入「" + (selectedSubj === "__CLEAR__" ? "清空" : selectedSubj) + "」");
+    return;
+  }
   var tt = normalizeTimetable();
   tt.cells[r][c] = (selectedSubj === "__CLEAR__") ? "" : selectedSubj;
-  saveTimetableCloud("✅ 已更新课表");
+  saveTimetableCloud("已更新课表");
 }
+function onTtRowClick(r) { if (ttEditMode) editOrDeleteTtRow(r); }
+function onTtColClick(c) { if (ttEditMode) renameTtCol(c); }
+
 function openAddRowBox() {
   var tt = normalizeTimetable();
   document.getElementById("addRowBox").style.display = "block";
@@ -1488,25 +1732,25 @@ function confirmAddTtRow() {
   var emptyRow = []; for (var c = 0; c < tt.cols.length; c++) emptyRow.push("");
   tt.cells.push(emptyRow);
   document.getElementById("addRowBox").style.display = "none";
-  saveTimetableCloud("✅ 已在【" + newRowPeriod + "】新增：" + nm);
+  saveTimetableCloud("已在【" + newRowPeriod + "】新增：" + nm);
 }
 function editOrDeleteTtRow(r) {
   var tt = normalizeTimetable(), rd = tt.row_defs[r];
-  var input = prompt("修改「" + rd.period + " · " + rd.name + "」的节次名称（输入 DELETE 可删除该行）：", rd.name);
+  var input = prompt("修改「" + rd.period + " · " + rd.name + "」的节次名称（清空或输入 DELETE 可删除该行）：", rd.name);
   if (input === null) return;
   if (input.trim().toUpperCase() === "DELETE" || input.trim() === "") {
     if (tt.row_defs.length <= 1) { showToast("至少保留一行", true); return; }
     if (!confirm("确定删除「" + rd.period + " · " + rd.name + "」这一行吗？")) return;
     tt.row_defs.splice(r, 1); tt.cells.splice(r, 1); saveTimetableCloud("已删除该行"); return;
   }
-  tt.row_defs[r].name = input.trim(); saveTimetableCloud("✅ 已更新节次名");
+  tt.row_defs[r].name = input.trim(); saveTimetableCloud("已更新节次名");
 }
 function addSubject() {
   var name = prompt("请输入新科目名称：");
   if (!name || !name.trim()) return;
   var tt = normalizeTimetable();
   if (tt.subjects.indexOf(name.trim()) >= 0) { showToast("该科目已存在", true); return; }
-  tt.subjects.push(name.trim()); selectedSubj = name.trim(); saveTimetableCloud("✅ 已新增科目");
+  tt.subjects.push(name.trim()); selectedSubj = name.trim(); saveTimetableCloud("已新增科目");
 }
 function renameSubject() {
   if (!selectedSubj || selectedSubj === "__CLEAR__") return;
@@ -1516,7 +1760,7 @@ function renameSubject() {
   var tt = normalizeTimetable(), idx = tt.subjects.indexOf(selectedSubj);
   if (idx >= 0) tt.subjects[idx] = next;
   for (var r = 0; r < tt.row_defs.length; r++) for (var c = 0; c < tt.cols.length; c++) if (tt.cells[r][c] === selectedSubj) tt.cells[r][c] = next;
-  selectedSubj = next; saveTimetableCloud("✅ 已修改科目名");
+  selectedSubj = next; saveTimetableCloud("已修改科目名");
 }
 function deleteSubject() {
   if (!selectedSubj || selectedSubj === "__CLEAR__") return;
@@ -1532,7 +1776,7 @@ function addTtCol() {
   if (!nm || !nm.trim()) return;
   tt.cols.push(nm.trim());
   for (var r = 0; r < tt.row_defs.length; r++) tt.cells[r].push("");
-  saveTimetableCloud("✅ 已新增一列");
+  saveTimetableCloud("已新增一列");
 }
 function removeTtCol() {
   var tt = normalizeTimetable();
@@ -1545,11 +1789,11 @@ function renameTtCol(c) {
   var tt = normalizeTimetable();
   var nm = prompt("修改列名称：", tt.cols[c]);
   if (!nm || !nm.trim()) return;
-  tt.cols[c] = nm.trim(); saveTimetableCloud("✅ 已更新列名");
+  tt.cols[c] = nm.trim(); saveTimetableCloud("已更新列名");
 }
 
-/* ====== PANE 4: Custom Location Weather (#15), Exit Password (#16) & Habits ====== */
-function renderHabitsAndProfile() {
+/* ====== PANE 4: Custom Location Weather & Exit Password ====== */
+function renderProfileSettings() {
   var wxCfg = state.config.weather || {};
   var curCity = wxCfg.city || (state.live_weather && state.live_weather.city_display) || "";
   var qcBox = document.getElementById("quickCityChips");
@@ -1563,50 +1807,6 @@ function renderHabitsAndProfile() {
       saveWeatherLocationOnly();
     };
     qcBox.appendChild(b);
-  });
-
-  var habits = state.config.habits || [];
-  var box = document.getElementById("habitsEditorBox");
-  box.innerHTML = "";
-  habits.forEach(function(h, idx) {
-    var card = document.createElement("div"); card.className = "hab-card";
-    var days = h.days || [];
-    var hdr = document.createElement("div");
-    hdr.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-    hdr.innerHTML = '<span style="font-size:15px;font-weight:900;color:var(--emerald-dark);">❤️ ' + escapeHtml(h.name) + '（已收集 ' + days.length + '/21 天）</span>';
-    var act = document.createElement("div"); act.style.cssText = "display:flex;gap:6px;";
-    var bRen = document.createElement("button"); bRen.className = "btn-sm"; bRen.textContent = "改名";
-    bRen.onclick = function() {
-      var nm = prompt("修改好习惯名称：", h.name);
-      if (!nm || !nm.trim()) return;
-      state.config.habits[idx].name = nm.trim();
-      pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已修改");
-    };
-    var bDel = document.createElement("button"); bDel.className = "btn-sm danger"; bDel.textContent = "删除";
-    bDel.onclick = function() {
-      if (!confirm("确定删除习惯「" + h.name + "」吗？")) return;
-      state.config.habits.splice(idx, 1);
-      pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "已删除");
-    };
-    act.appendChild(bRen); act.appendChild(bDel); hdr.appendChild(act); card.appendChild(hdr);
-
-    var dots = document.createElement("div"); dots.className = "hab-dots";
-    for (var d = 1; d <= 21; d++) {
-      (function(dayNum) {
-        var on = days.indexOf(dayNum) >= 0;
-        var cell = document.createElement("div");
-        cell.className = "h-dot" + (on ? " on" : "");
-        cell.textContent = on ? "♥" : dayNum;
-        cell.onclick = function() {
-          var arr = state.config.habits[idx].days || [], p = arr.indexOf(dayNum);
-          if (p >= 0) arr.splice(p, 1); else arr.push(dayNum);
-          state.config.habits[idx].days = arr;
-          pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }]);
-        };
-        dots.appendChild(cell);
-      })(d);
-    }
-    card.appendChild(dots); box.appendChild(card);
   });
 
   var pf = state.config.profile || {};
@@ -1624,21 +1824,9 @@ function saveWeatherLocationOnly() {
   var wCity = document.getElementById("cfgWeatherCity").value.trim();
   pushMutations([
     { op: "set_config", key: "weather", value: { city: wCity }, updated_by: curRole }
-  ], "✅ 已切换位置为「" + (wCity || "自动定位") + "」并获取最新当地天气！");
+  ], "已切换位置为「" + (wCity || "自动定位") + "」并获取最新当地天气！");
 }
 
-function addHabit() {
-  var nm = prompt("请输入新的 21 天好习惯名称：");
-  if (!nm || !nm.trim()) return;
-  if (!Array.isArray(state.config.habits)) state.config.habits = [];
-  state.config.habits.push({ id: "hab_" + Date.now(), name: nm.trim(), days: [] });
-  pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已新增好习惯");
-}
-function resetAllHabitDays() {
-  if (!confirm("确定开启新一轮 21 天打卡吗？")) return;
-  (state.config.habits || []).forEach(function(h) { h.days = []; });
-  pushMutations([{ op: "set_config", key: "habits", value: state.config.habits, updated_by: curRole }], "✅ 已重置");
-}
 function saveProfileCountdownWeather() {
   var wCity = document.getElementById("cfgWeatherCity").value.trim();
   var exitPin = document.getElementById("cfgExitPin").value.trim() || curPin;
@@ -1651,10 +1839,10 @@ function saveProfileCountdownWeather() {
     { op: "set_config", key: "security", value: { exit_pin: exitPin }, updated_by: curRole },
     { op: "set_config", key: "profile", value: { child_name: cname, nickname: cname.slice(-2), motto: motto }, updated_by: curRole },
     { op: "set_config", key: "countdown", value: { title: cdTitle, date: cdDate }, updated_by: curRole }
-  ], "✅ 位置天气、N10退出密码、倒计时与寄语已全部同步！");
+  ], "位置天气、N10退出密码、倒计时与寄语已全部同步！");
 }
 
-/* ====== PANE 2: Date-Based Photo Uploader & Viewer (#17) ====== */
+/* ====== PANE 2: Photo Uploader & Viewer ====== */
 var rawImg = null, rotDeg = 0, filterMode = "doc";
 function fillNote(txt) { document.getElementById("noteInput").value = txt; }
 function handleFileSelect(ev) { var f = ev.target.files && ev.target.files[0]; if (f) loadImageFile(f); }
@@ -1733,7 +1921,7 @@ async function sendPhoto() {
   if (!rawImg || !curPin) return;
   var btn = document.getElementById("sendBtn");
   var targetDate = document.getElementById("photoTargetDate").value || todayYMD;
-  btn.disabled = true; btn.textContent = "⏳ 正在召唤猫头鹰投递...";
+  btn.disabled = true; btn.textContent = "正在投递...";
   try {
     var cvs = document.getElementById("previewCanvas");
     var resp = await fetch(API_URL, {
@@ -1748,14 +1936,14 @@ async function sendPhoto() {
     });
     var res = await resp.json();
     if (!resp.ok || !res.ok) throw new Error(res.error || "发送失败");
-    showToast("✅ 投递成功！齐伊苒的 N10 约 1 分钟内自动弹出并开启涂鸦！");
+    showToast("投递成功！齐伊苒的 N10 约 1 分钟内自动弹出并开启涂鸦！");
     document.getElementById("noteInput").value = ""; document.getElementById("fileInput").value = "";
     document.getElementById("previewArea").style.display = "none"; rawImg = null;
     photoFilterDate = targetDate;
     document.getElementById("histFilterDate").value = targetDate;
     await syncAll(false);
   } catch (e) { showToast("发送失败：" + e.message, true); btn.disabled = false; }
-  finally { btn.textContent = "🚀 投递到齐伊苒的 N10（自动弹出并默认开启涂鸦）"; }
+  finally { btn.textContent = "▲ 投递到齐伊苒的 N10（自动弹出并默认开启涂鸦）"; }
 }
 
 function selectPhotoFilterDate(val) {
@@ -1774,7 +1962,6 @@ function renderPhotoHistory() {
     dateCounts[d] = (dateCounts[d] || 0) + 1;
   });
 
-  // Render clickable date pills (always include Today first!)
   var pillsBox = document.getElementById("photoDatePills");
   var dates = Object.keys(dateCounts).sort().reverse();
   if (dates.indexOf(todayYMD) < 0) dates.unshift(todayYMD);
@@ -1823,7 +2010,7 @@ function renderEverything() {
   renderReports();
   renderPhotoHistory();
   renderTimetableEditor();
-  renderHabitsAndProfile();
+  renderProfileSettings();
 }
 
 document.getElementById("pinInput").addEventListener("keydown", function(e) { if (e.key === "Enter") verifyAndEnter(); });
