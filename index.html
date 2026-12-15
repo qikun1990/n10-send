@@ -91,20 +91,83 @@
   .btn-icon:disabled { opacity: 0.3; cursor: default; }
 
   .nav-bar {
-    display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto;
-    background: var(--bg-accent); padding: 6px; border-radius: 15px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    background: rgba(239, 230, 206, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    padding: 6px;
+    border-radius: 16px;
     border: 1.5px solid var(--line-strong);
+    position: sticky;
+    top: 8px;
+    z-index: 120;
+    box-shadow: 0 4px 14px rgba(28, 40, 34, 0.09);
   }
   .nav-tab {
-    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-    border: 1.5px solid transparent; background: transparent;
-    color: #46574e; padding: 9px 10px; border-radius: 11px;
-    font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: #3f5147;
+    padding: 10px 8px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease, transform 0.08s ease;
   }
+  .nav-tab:active { transform: scale(0.96); }
+  .nav-tab .z-ico { width: 18px; height: 18px; vertical-align: 0; }
   .nav-tab.active {
-    background: var(--card); color: var(--emerald-dark);
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    color: #fffdf7;
     border-color: var(--gold);
-    box-shadow: 0 2px 6px rgba(140, 105, 20, 0.14);
+    box-shadow: 0 3px 8px rgba(20, 77, 47, 0.24);
+  }
+  .nav-tab.active .z-ico { color: var(--gold-bright); }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 10px 48px; }
+    .hdr { padding: 11px 13px; gap: 9px; margin-bottom: 10px; border-radius: 16px; }
+    .hdr-crest { width: 42px; height: 42px; border-radius: 11px; }
+    .hdr h1 { font-size: 17.5px; }
+    .hdr-sub { font-size: 11.5px; gap: 6px; }
+    .hdr-actions {
+      width: 100%;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 248, 220, 0.18);
+    }
+    #btnRefresh { flex: 1; text-align: center; }
+    .nav-bar {
+      gap: 4px;
+      padding: 5px;
+      margin-bottom: 11px;
+      border-radius: 15px;
+      top: 6px;
+    }
+    .nav-tab {
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 2px 6px;
+      min-height: 54px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+    .nav-tab .z-ico { width: 19px; height: 19px; }
+    .card { padding: 13px; margin-bottom: 12px; border-radius: 15px; }
+    .pick-zone { padding: 16px 12px; }
   }
 
   .card {
@@ -372,31 +435,31 @@
   </div>
 
   <div id="mainApp" style="display:none;">
-    <div class="nav-bar">
-      <button class="nav-tab active" onclick="switchPane(0)">
-        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L7 11h10L12 2zm-5.5 10L1.5 21h10l-5-9zm11 0l-5 9h10l-5-9z"/></svg>
-        冒险计划
-      </button>
-      <button class="nav-tab" onclick="switchPane(1)">
-        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L5 8v8l7 6 7-6V8l-7-6zm0 3.2L16.5 9v6L12 18.8 7.5 15V9L12 5.2z"/></svg>
-        统计与心之容器
-      </button>
-      <button class="nav-tab" onclick="switchPane(2)">
+    <div class="nav-bar" role="tablist" aria-label="家长管家主导航">
+      <button class="nav-tab active" data-pane="2" onclick="switchPane(2)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
-        通知图片
+        <span>通知图片</span>
       </button>
-      <button class="nav-tab" onclick="switchPane(3)">
+      <button class="nav-tab" data-pane="0" onclick="switchPane(0)">
+        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L7 11h10L12 2zm-5.5 10L1.5 21h10l-5-9zm11 0l-5 9h10l-5-9z"/></svg>
+        <span>今日计划</span>
+      </button>
+      <button class="nav-tab" data-pane="1" onclick="switchPane(1)">
+        <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>用时习惯</span>
+      </button>
+      <button class="nav-tab" data-pane="3" onclick="switchPane(3)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.1c0 5.1 3.4 9.8 8 10.9 4.6-1.1 8-5.8 8-10.9V5l-8-3zm0 4l4 2v3.5c0 2.8-1.7 5.4-4 6.3-2.3-.9-4-3.5-4-6.3V8l4-2z"/></svg>
-        学院课表
+        <span>学院课表</span>
       </button>
-      <button class="nav-tab" onclick="switchPane(4)">
+      <button class="nav-tab" data-pane="4" onclick="switchPane(4)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-        位置与设置
+        <span>台历设置</span>
       </button>
     </div>
 
     <!-- PANE 0: Calendar, Reorderable Quest Tasks & Habit Tags -->
-    <div class="pane active" id="pane-0">
+    <div class="pane" id="pane-0">
       <div class="mascot-banner">
         <img src="zelda-mascot.png" alt="Young Hero Ocarina" />
         <div>
@@ -545,16 +608,19 @@
       </div>
     </div>
 
-    <!-- PANE 2: Date-Based Photo Notification Sender & Manager -->
-    <div class="pane" id="pane-2">
+    <!-- PANE 2: Date-Based Photo Notification Sender & Manager (Default Landing Page!) -->
+    <div class="pane active" id="pane-2">
       <div class="card">
         <div class="sec-hdr">
           <span class="sec-title">猫头鹰信箱 · 投递通知图片与信息到 N10</span>
         </div>
         <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
         <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-          <div style="font-size:17px;font-weight:900;color:var(--emerald-dark);">点击选择老师图片 / 直接拍照</div>
-          <div style="font-size:12px;color:var(--sub);margin-top:4px;">支持微信复制图片后按 Cmd+V 粘贴，N10 收到后会自动开启手写笔涂鸦方便伊苒直接批注作答</div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:900;color:var(--emerald-dark);">
+            <svg class="z-ico" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            <span>点击选择老师图片 / 直接拍照</span>
+          </div>
+          <div style="font-size:12px;color:var(--sub);margin-top:4px;">手机点此直接选图或拍照（电脑亦支持复制微信图片粘贴），N10 收到后自动弹出并开启手写笔涂鸦</div>
         </div>
 
         <div id="previewArea" style="display:none;margin-top:12px;">
@@ -836,10 +902,13 @@ function changeRole(v) { curRole = v; localStorage.setItem("n10_sender_role", v)
 
 function switchPane(idx) {
   var tabs = document.querySelectorAll(".nav-tab");
-  var panes = document.querySelectorAll(".pane");
   for (var i = 0; i < tabs.length; i++) {
-    tabs[i].className = "nav-tab" + (i === idx ? " active" : "");
-    panes[i].className = "pane" + (i === idx ? " active" : "");
+    var tp = Number(tabs[i].getAttribute("data-pane"));
+    tabs[i].className = "nav-tab" + (tp === idx ? " active" : "");
+  }
+  var panes = document.querySelectorAll(".pane");
+  for (var j = 0; j < panes.length; j++) {
+    panes[j].className = "pane" + (panes[j].id === ("pane-" + idx) ? " active" : "");
   }
   if (idx === 1) renderReports();
   if (idx === 2) renderPhotoHistory();
