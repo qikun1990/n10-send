@@ -2427,8 +2427,16 @@ function renderTextNoticeCanvas() {
 async function sendTextNotice() {
   if (!curPin) return;
   var title = (document.getElementById("txtNoticeTitle").value || "").trim();
-  var bodyText = (document.getElementById("txtNoticeBody").value || "").replace(/\r\n/g, "\n").trim();
-  if (!title && !bodyText) return;
+  var bodyText = (document.getElementById("txtNoticeBody").value || "").replace(/\r\n/g, "\n").replace(/^\n+|\s+$/g, "");
+  if (!title && !bodyText.trim()) return;
+
+  if (textFirstIndent && bodyText) {
+    var pfxRe = /^(\s*(?:[1-9]\d*[\.、）\)]|[①②③④⑤⑥⑦⑧⑨⑩]|（[1-9]\d*）|□\s*|☑\s*|[•\-]\s+))/;
+    bodyText = bodyText.split("\n").map(function(ln) {
+      if (!ln.trim() || pfxRe.test(ln)) return ln;
+      return "\u3000\u3000" + ln.replace(/^[ \t\u3000]+/, "");
+    }).join("\n");
+  }
 
   var btn = document.getElementById("sendTextBtn");
   var targetDate = document.getElementById("photoTargetDate").value || todayYMD;
