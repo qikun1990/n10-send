@@ -337,7 +337,98 @@
   table.rep-tbl th, table.rep-tbl td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; }
   table.rep-tbl th { font-weight: 900; color: var(--emerald-dark); background: #f8f1de; position: sticky; top: 0; }
 
-  /* ===== TAB 2: Photo Notification Manager ===== */
+  /* ===== TAB 2: Text & Photo Notification Composer + Manager ===== */
+  .compose-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f2ead4;
+    padding: 5px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line-strong);
+    margin-bottom: 14px;
+  }
+  .c-mode-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: #46574e;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .c-mode-btn.active {
+    background: var(--card);
+    color: var(--emerald-dark);
+    border-color: var(--gold);
+    box-shadow: 0 2px 7px rgba(20, 77, 47, 0.14);
+  }
+  .txt-area {
+    width: 100%;
+    min-height: 156px;
+    max-height: 460px;
+    resize: vertical;
+    border: 1.8px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 15.5px;
+    line-height: 1.62;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .txt-area:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(30, 107, 67, 0.10); }
+  .assist-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .assist-tools { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .mini-tool {
+    border: 1.5px solid var(--line-strong);
+    background: #fdf9ee;
+    color: #3d4a42;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mini-tool:active { transform: scale(0.96); background: var(--emerald-soft); }
+  .mini-tool.on { background: var(--emerald); color: #fff; border-color: var(--emerald-dark); }
+  .char-stat { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .letter-preview-details {
+    margin-top: 10px;
+    background: #f8f3e3;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .letter-preview-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--emerald-dark);
+    cursor: pointer;
+  }
+  canvas#textCardCanvas {
+    max-width: 100%;
+    max-height: 320px;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    border-radius: 6px;
+  }
   .pick-zone {
     border: 2px dashed var(--gold); border-radius: 14px; padding: 22px 14px;
     text-align: center; cursor: pointer; background: #fdfaf0;
@@ -345,8 +436,14 @@
   .pick-zone.drag { border-color: var(--emerald); background: var(--emerald-soft); }
   .canvas-box { background: #efe8d5; border-radius: 10px; padding: 8px; text-align: center; border: 1px solid var(--line); margin-top: 8px; }
   canvas#previewCanvas { max-width: 100%; max-height: 340px; border: 2px solid var(--ink); background: #fff; }
-  .hist-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-  .hist-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--line-strong); background: #f5f5f5; flex-shrink: 0; }
+  .hist-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hist-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--line-strong); background: #fff; flex-shrink: 0; }
+  .hist-body-snippet {
+    font-size: 13px; color: #3a4740; margin-top: 4px; line-height: 1.5;
+    white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    background: #faf6ea; border-left: 3px solid var(--emerald); padding: 5px 9px; border-radius: 0 8px 8px 0;
+  }
+  .hist-body-snippet.expanded { -webkit-line-clamp: unset; display: block; }
 
   /* ===== TAB 3: Redesigned Elegant Hyrule Academy Timetable ===== */
   .today-course-strip {
@@ -438,7 +535,7 @@
     <div class="nav-bar" role="tablist" aria-label="家长管家主导航">
       <button class="nav-tab active" data-pane="2" onclick="switchPane(2)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
-        <span>通知图片</span>
+        <span>通知投递</span>
       </button>
       <button class="nav-tab" data-pane="0" onclick="switchPane(0)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L7 11h10L12 2zm-5.5 10L1.5 21h10l-5-9zm11 0l-5 9h10l-5-9z"/></svg>
@@ -608,42 +705,105 @@
       </div>
     </div>
 
-    <!-- PANE 2: Date-Based Photo Notification Sender & Manager (Default Landing Page!) -->
+    <!-- PANE 2: Silky Multi-Paragraph Text & Photo Notification Sender (Default Landing Page!) -->
     <div class="pane active" id="pane-2">
       <div class="card">
-        <div class="sec-hdr">
-          <span class="sec-title">猫头鹰信箱 · 投递通知图片与信息到 N10</span>
-        </div>
-        <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
-        <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-          <div style="display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:900;color:var(--emerald-dark);">
-            <svg class="z-ico" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
-            <span>点击选择老师图片 / 直接拍照</span>
-          </div>
-          <div style="font-size:12px;color:var(--sub);margin-top:4px;">手机点此直接选图或拍照（电脑亦支持复制微信图片粘贴），N10 收到后自动弹出并开启手写笔涂鸦</div>
+        <div class="sec-hdr" style="margin-bottom:10px;">
+          <span class="sec-title">猫头鹰信箱 · 投递通知到齐伊苒的 N10</span>
         </div>
 
-        <div id="previewArea" style="display:none;margin-top:12px;">
-          <div class="field-lbl">墨水屏清晰度增强：</div>
-          <div class="chip-row">
-            <button class="chip active" id="flt-doc" onclick="setFilter('doc')">文档漂白增强</button>
-            <button class="chip" id="flt-gray" onclick="setFilter('gray')">原图灰阶</button>
-            <button class="chip" id="flt-board" onclick="setFilter('board')">黑板反色</button>
-            <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
-          </div>
-          <div class="canvas-box">
-            <canvas id="previewCanvas"></canvas>
-            <div style="font-size:12px;color:var(--sub);margin-top:5px;" id="imgMeta"></div>
-          </div>
+        <!-- 1-Tap Mode Switcher: Text Notice vs Photo Notice -->
+        <div class="compose-switch" role="tablist">
+          <button class="c-mode-btn active" id="cmBtnText" onclick="setComposeMode('text')">
+            <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4V4zm0 4h10v2H4V8zm0 4h16v2H4v-2zm0 4h16v2H4v-2zm0 4h12v2H4v-2z"/></svg>
+            <span>发文字通知</span>
+          </button>
+          <button class="c-mode-btn" id="cmBtnImage" onclick="setComposeMode('image')">
+            <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            <span>发图片 / 拍照</span>
+          </button>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px;">
-          <div>
-            <div class="field-lbl">归属日期（默认今天，N10 按日期展示对应图片和信息）：</div>
-            <input type="date" id="photoTargetDate" class="txt-in" />
+        <!-- Shared Target Date -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:800;color:#4a3f28;">归属日期（默认今天，N10 自动弹出展示）：</span>
+          <input type="date" id="photoTargetDate" class="txt-in" style="width:auto;min-width:155px;padding:6px 10px;font-size:14px;" />
+        </div>
+
+        <!-- MODE A: Multi-Paragraph & Titled Text Notification Composer -->
+        <div id="composeTextPanel">
+          <div class="field-lbl" style="margin-top:2px;">通知标题（选填，点下方标签可一键填入）：</div>
+          <div class="chip-row" style="margin-bottom:7px;">
+            <button class="chip" onclick="pickTextTitlePreset('今日作业清单')">今日作业清单</button>
+            <button class="chip" onclick="pickTextTitlePreset('老师群通知')">老师群通知</button>
+            <button class="chip" onclick="pickTextTitlePreset('背诵与听写')">背诵与听写</button>
+            <button class="chip" onclick="pickTextTitlePreset('阅读与摘抄')">阅读与摘抄</button>
+            <button class="chip" onclick="pickTextTitlePreset('爸妈留言')">爸妈留言</button>
           </div>
-          <div>
-            <div class="field-lbl">附带留言信息（选填）：</div>
+          <input type="text" id="txtNoticeTitle" class="txt-in" maxlength="100" placeholder="可输入标题（例如：语文与英语今日作业，不填则直接展示正文）..." oninput="onTextComposerInput()" />
+
+          <div class="field-lbl" style="margin-top:11px;">正文内容（支持回车分段、空行隔段、编号清单）：</div>
+          <div class="assist-bar">
+            <div class="assist-tools">
+              <button type="button" class="mini-tool" onclick="pasteClipboardToText()">粘贴微信文字</button>
+              <button type="button" class="mini-tool" onclick="smartFormatParagraphs()">智能分段排版</button>
+              <button type="button" class="mini-tool" onclick="insertChecklistPrefix()">+ 勾选框 □</button>
+              <button type="button" class="mini-tool" id="btnFirstIndent" onclick="toggleFirstLineIndent()">首行缩进</button>
+              <button type="button" class="mini-tool" onclick="clearTextComposer()">清空</button>
+            </div>
+            <span class="char-stat" id="txtCharStat">0 段 · 0 字</span>
+          </div>
+          <textarea id="txtNoticeBody" class="txt-area" maxlength="8000" placeholder="直接输入或粘贴老师发的一整段文字...&#10;&#10;支持按回车自由分段，例如：&#10;1. 语文：背诵第 21 课 3~4 自然段，完成小练笔。&#10;2. 数学：完成口算第 48 页，订正错题。&#10;3. 英语：大声跟读 Unit 5 课文两遍。" oninput="onTextComposerInput()"></textarea>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:9px;">
+            <span style="font-size:12.5px;font-weight:800;color:#4a3f28;">N10 墨水屏字号：</span>
+            <div class="chip-row">
+              <button type="button" class="chip" id="tfs-lg" onclick="setTextCardFontScale('lg')">大字醒目</button>
+              <button type="button" class="chip active" id="tfs-md" onclick="setTextCardFontScale('md')">标准舒适</button>
+              <button type="button" class="chip" id="tfs-sm" onclick="setTextCardFontScale('sm')">紧凑长文</button>
+            </div>
+          </div>
+
+          <div class="letter-preview-details">
+            <div class="letter-preview-hdr" onclick="toggleTextPreviewBox()">
+              <span>墨水屏信笺实时排版预览（N10 收到后自动全屏显示并支持手写笔打钩批注）</span>
+              <span id="txtPreviewToggleLbl">收起 ▲</span>
+            </div>
+            <div id="txtPreviewCanvasWrap" class="canvas-box" style="display:block;margin-top:8px;">
+              <canvas id="textCardCanvas"></canvas>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="sendTextBtn" style="margin-top:12px;" disabled onclick="sendTextNotice()">▲ 投递文字通知到齐伊苒的 N10</button>
+        </div>
+
+        <!-- MODE B: Photo / Camera Notification Composer -->
+        <div id="composeImagePanel" style="display:none;">
+          <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+          <div class="pick-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div style="display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:900;color:var(--emerald-dark);">
+              <svg class="z-ico" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+              <span>点击选择老师图片 / 直接拍照</span>
+            </div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px;">手机点此直接选图或拍照（电脑亦支持复制微信图片粘贴），N10 收到后自动弹出并开启手写笔涂鸦</div>
+          </div>
+
+          <div id="previewArea" style="display:none;margin-top:12px;">
+            <div class="field-lbl">墨水屏清晰度增强：</div>
+            <div class="chip-row">
+              <button class="chip active" id="flt-doc" onclick="setFilter('doc')">文档漂白增强</button>
+              <button class="chip" id="flt-gray" onclick="setFilter('gray')">原图灰阶</button>
+              <button class="chip" id="flt-board" onclick="setFilter('board')">黑板反色</button>
+              <button class="chip" onclick="rotateImg()">↻ 旋转90°</button>
+            </div>
+            <div class="canvas-box">
+              <canvas id="previewCanvas"></canvas>
+              <div style="font-size:12px;color:var(--sub);margin-top:5px;" id="imgMeta"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <div class="field-lbl">图片附带一句话备注（选填）：</div>
             <div class="chip-row" style="margin-bottom:7px;">
               <button class="chip" onclick="fillNote('老师刚发的今日作业，直接在图上勾画完成吧')">今日作业</button>
               <button class="chip" onclick="fillNote('今晚听写 / 背诵范围')">听写/背诵</button>
@@ -652,15 +812,15 @@
             </div>
             <input type="text" id="noteInput" class="txt-in" maxlength="120" placeholder="给伊苒留句话（显示在图片上方信息栏）..." />
           </div>
+          <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">▲ 投递图片到齐伊苒的 N10</button>
         </div>
-        <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">▲ 投递到齐伊苒的 N10（自动弹出并默认开启涂鸦）</button>
       </div>
 
       <div class="card">
         <div class="sec-hdr">
           <div>
-            <span class="sec-title">按日期查看通知图片与信息（默认显示今天）</span>
-            <div style="font-size:12px;color:var(--sub);margin-top:2px;">点击下方日期胶囊或选择任意日期，查看当天的图片和留言</div>
+            <span class="sec-title">按日期查看已投递的文字与图片通知（默认今天）</span>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px;">文字通知支持点击【重编】一键载入上方编辑器修改复用，也可随时撤回</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input type="date" id="histFilterDate" class="btn-sm" onchange="selectPhotoFilterDate(this.value)" />
@@ -669,7 +829,7 @@
           </div>
         </div>
         <div class="chip-row" id="photoDatePills" style="margin-bottom:10px;"></div>
-        <div id="histList" style="font-size:13px;color:var(--sub);">暂无图片</div>
+        <div id="histList" style="font-size:13px;color:var(--sub);">暂无通知记录</div>
       </div>
     </div>
 
@@ -1911,7 +2071,420 @@ function saveProfileCountdownWeather() {
   ], "位置天气、N10退出密码、倒计时与寄语已全部同步！");
 }
 
-/* ====== PANE 2: Photo Uploader & Viewer ====== */
+/* ====== PANE 2: Silky Multi-Paragraph Text Composer + Photo Uploader & History ====== */
+var composeMode = localStorage.getItem("n10_compose_mode_v2") || "text";
+var textCardFontScale = localStorage.getItem("n10_txt_font_scale") || "md"; // lg | md | sm
+var textFirstIndent = localStorage.getItem("n10_txt_first_indent") === "1";
+var textPreviewOpen = true;
+
+function setComposeMode(mode) {
+  composeMode = (mode === "image") ? "image" : "text";
+  localStorage.setItem("n10_compose_mode_v2", composeMode);
+  var bt = document.getElementById("cmBtnText"), bi = document.getElementById("cmBtnImage");
+  var pt = document.getElementById("composeTextPanel"), pi = document.getElementById("composeImagePanel");
+  if (bt) bt.className = "c-mode-btn" + (composeMode === "text" ? " active" : "");
+  if (bi) bi.className = "c-mode-btn" + (composeMode === "image" ? " active" : "");
+  if (pt) pt.style.display = composeMode === "text" ? "block" : "none";
+  if (pi) pi.style.display = composeMode === "image" ? "block" : "none";
+  if (composeMode === "text") renderTextNoticeCanvas();
+}
+
+function pickTextTitlePreset(t) {
+  var el = document.getElementById("txtNoticeTitle");
+  if (!el) return;
+  el.value = (el.value.trim() === t) ? "" : t;
+  onTextComposerInput();
+}
+
+function toggleFirstLineIndent() {
+  textFirstIndent = !textFirstIndent;
+  localStorage.setItem("n10_txt_first_indent", textFirstIndent ? "1" : "0");
+  var b = document.getElementById("btnFirstIndent");
+  if (b) b.className = "mini-tool" + (textFirstIndent ? " on" : "");
+  renderTextNoticeCanvas();
+}
+
+function setTextCardFontScale(sc) {
+  textCardFontScale = sc;
+  localStorage.setItem("n10_txt_font_scale", sc);
+  ["lg", "md", "sm"].forEach(function(k) {
+    var b = document.getElementById("tfs-" + k);
+    if (b) b.className = "chip" + (k === sc ? " active" : "");
+  });
+  renderTextNoticeCanvas();
+}
+
+function toggleTextPreviewBox() {
+  textPreviewOpen = !textPreviewOpen;
+  var w = document.getElementById("txtPreviewCanvasWrap");
+  var l = document.getElementById("txtPreviewToggleLbl");
+  if (w) w.style.display = textPreviewOpen ? "block" : "none";
+  if (l) l.textContent = textPreviewOpen ? "收起 ▲" : "展开预览 ▼";
+  if (textPreviewOpen) renderTextNoticeCanvas();
+}
+
+function autoGrowTextarea(el) {
+  if (!el) return;
+  el.style.height = "auto";
+  el.style.height = Math.min(440, Math.max(156, el.scrollHeight + 4)) + "px";
+}
+
+async function pasteClipboardToText() {
+  var ta = document.getElementById("txtNoticeBody");
+  try {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      var clip = await navigator.clipboard.readText();
+      if (clip && clip.trim()) {
+        if (ta.value.trim()) {
+          ta.value = ta.value.replace(/\s+$/, "") + "\n\n" + clip.trim();
+        } else {
+          ta.value = clip.trim();
+        }
+        onTextComposerInput();
+        showToast("已粘贴剪贴板文字，可点【智能分段排版】自动美化");
+        return;
+      }
+    }
+    ta.focus();
+    showToast("请直接在输入框长按选择「粘贴」");
+  } catch (e) {
+    ta.focus();
+    showToast("请在下方输入框长按选择「粘贴」");
+  }
+}
+
+function smartFormatParagraphs() {
+  var ta = document.getElementById("txtNoticeBody");
+  var ti = document.getElementById("txtNoticeTitle");
+  var raw = (ta.value || "").replace(/\r\n/g, "\n").trim();
+  if (!raw) { showToast("请先输入或粘贴一段文字", true); return; }
+
+  // Split inline numbered lists like "1. xxx 2. yyy" or "①xxx ②yyy" onto clean separate lines
+  var formatted = raw
+    .replace(/[ \t]+(?=(?:[1-9]\d*[\.、）\)]|[①②③④⑤⑥⑦⑧⑨⑩]|（[1-9]\d*）))/g, "\n")
+    .replace(/\n{3,}/g, "\n\n");
+
+  var lines = formatted.split("\n").map(function(l) { return l.replace(/[ \t]+$/g, ""); });
+  // If title is empty and the first line looks like a short header (<= 24 chars, no period at end, followed by more lines)
+  if (ti && !ti.value.trim() && lines.length >= 2) {
+    var first = lines[0].trim();
+    if (first.length >= 2 && first.length <= 24 && !/[。！？；]$/.test(first) && !/^(?:[1-9][\.、）\)]|[①②③]|□)/.test(first)) {
+      ti.value = first.replace(/^【|】$/g, "");
+      lines = lines.slice(1);
+      while (lines.length && !lines[0].trim()) lines.shift();
+    }
+  }
+  ta.value = lines.join("\n");
+  onTextComposerInput();
+  showToast("已完成智能分段排版");
+}
+
+function insertChecklistPrefix() {
+  var ta = document.getElementById("txtNoticeBody");
+  if (!ta) return;
+  var val = ta.value;
+  if (!val.trim()) {
+    ta.value = "□ ";
+    ta.focus();
+    onTextComposerInput();
+    return;
+  }
+  var lines = val.split("\n").map(function(line) {
+    var t = line.trim();
+    if (!t) return "";
+    if (/^(?:□|☑|✓)/.test(t)) return line;
+    return "□ " + t;
+  });
+  ta.value = lines.join("\n");
+  onTextComposerInput();
+}
+
+function clearTextComposer() {
+  var ti = document.getElementById("txtNoticeTitle");
+  var ta = document.getElementById("txtNoticeBody");
+  if ((ta.value.trim().length > 40) && !confirm("确定清空当前输入的标题和文字吗？")) return;
+  ti.value = "";
+  ta.value = "";
+  onTextComposerInput();
+}
+
+function onTextComposerInput() {
+  var ti = document.getElementById("txtNoticeTitle");
+  var ta = document.getElementById("txtNoticeBody");
+  autoGrowTextarea(ta);
+  var title = (ti ? ti.value : "").trim();
+  var body = (ta ? ta.value : "").replace(/\r\n/g, "\n");
+  var nonEmptyParas = body.split("\n").filter(function(l) { return l.trim().length > 0; });
+  var charCount = body.replace(/\s/g, "").length + title.length;
+  var st = document.getElementById("txtCharStat");
+  if (st) st.textContent = nonEmptyParas.length + " 段 · " + charCount + " 字";
+  var btn = document.getElementById("sendTextBtn");
+  if (btn) btn.disabled = (!title && nonEmptyParas.length === 0);
+  renderTextNoticeCanvas();
+}
+
+/* High-DPI 1600px E-Ink Letter Card Typesetting Engine (Crisp Pure Black on White) */
+function wrapParagraphTokens(ctx, text, maxWidthFirst, maxWidthRest) {
+  // Tokenize keeping English words/numbers intact while allowing CJK per-char wrap
+  var tokens = text.match(/[A-Za-z0-9_@\.\/:\-\+']+|[\s]|[^A-Za-z0-9_@\.\/:\-\+'\s]/g) || [text];
+  var lines = [];
+  var cur = "";
+  var curLimit = maxWidthFirst;
+
+  for (var i = 0; i < tokens.length; i++) {
+    var tk = tokens[i];
+    if (cur === "" && tk === " ") continue;
+    var test = cur + tk;
+    if (ctx.measureText(test).width <= curLimit) {
+      cur = test;
+    } else {
+      if (cur.length > 0) {
+        lines.push(cur);
+        cur = (tk === " ") ? "" : tk;
+        curLimit = maxWidthRest;
+      } else {
+        // Ultra-long single token fallback: split char-by-char
+        var sub = "";
+        for (var c = 0; c < tk.length; c++) {
+          if (ctx.measureText(sub + tk[c]).width <= curLimit) {
+            sub += tk[c];
+          } else {
+            if (sub) lines.push(sub);
+            sub = tk[c];
+            curLimit = maxWidthRest;
+          }
+        }
+        cur = sub;
+      }
+    }
+  }
+  if (cur.length > 0 || lines.length === 0) lines.push(cur);
+  return lines;
+}
+
+function renderTextNoticeCanvas() {
+  var cvs = document.getElementById("textCardCanvas");
+  if (!cvs) return;
+  var title = (document.getElementById("txtNoticeTitle").value || "").trim();
+  var rawBody = (document.getElementById("txtNoticeBody").value || "").replace(/\r\n/g, "\n").trim();
+  var targetDate = document.getElementById("photoTargetDate").value || todayYMD;
+  var cname = (state.config && state.config.profile && state.config.profile.child_name) || "齐伊苒";
+
+  var W = 1600;
+  var PAD_X = 92;
+  var CONTENT_W = W - PAD_X * 2;
+  var fontPx = textCardFontScale === "lg" ? 44 : (textCardFontScale === "sm" ? 29 : 36);
+  var lineH = Math.round(fontPx * 1.56);
+  var paraGap = Math.round(fontPx * 0.58);
+  var blankGap = Math.round(fontPx * 0.85);
+  var titlePx = textCardFontScale === "lg" ? 56 : (textCardFontScale === "sm" ? 44 : 50);
+  var titleLineH = Math.round(titlePx * 1.38);
+  var fontStack = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+
+  var ctx = cvs.getContext("2d");
+  ctx.font = "800 " + fontPx + "px " + fontStack;
+
+  var displayTitle = title;
+  var displayBody = rawBody || (title ? "" : "（在上方输入标题与正文，此处将实时生成汉王 N10 高清墨水屏通知信笺）");
+
+  // Pre-measure title lines
+  ctx.font = "900 " + titlePx + "px " + fontStack;
+  var titleLines = displayTitle ? wrapParagraphTokens(ctx, displayTitle, CONTENT_W, CONTENT_W) : [];
+
+  // Pre-measure paragraphs with smart hanging indent or 2em first-line indent
+  ctx.font = "700 " + fontPx + "px " + fontStack;
+  var rawLines = displayBody ? displayBody.split("\n") : [];
+  var blocks = [];
+  var prefixRe = /^(\s*(?:[1-9]\d*[\.、）\)]|[①②③④⑤⑥⑦⑧⑨⑩]|（[1-9]\d*）|□\s*|☑\s*|[•\-]\s+))/;
+
+  for (var i = 0; i < rawLines.length; i++) {
+    var ln = rawLines[i].replace(/\s+$/g, "");
+    if (!ln.trim()) {
+      blocks.push({ blank: true });
+      continue;
+    }
+    var m = ln.match(prefixRe);
+    if (m) {
+      var pfx = m[1];
+      var rest = ln.slice(pfx.length);
+      var pfxW = Math.min(fontPx * 4.5, ctx.measureText(pfx).width);
+      var wrapped = wrapParagraphTokens(ctx, rest, CONTENT_W - pfxW, CONTENT_W - pfxW);
+      blocks.push({ blank: false, prefix: pfx, prefixW: pfxW, firstIndentW: 0, lines: wrapped });
+    } else {
+      var indW = textFirstIndent ? (fontPx * 2) : 0;
+      var cleanLn = ln.replace(/^[ \t\u3000]+/, "");
+      var wrappedPlain = wrapParagraphTokens(ctx, cleanLn, CONTENT_W - indW, CONTENT_W);
+      blocks.push({ blank: false, prefix: "", prefixW: 0, firstIndentW: indW, lines: wrappedPlain });
+    }
+  }
+
+  // Compute dynamic canvas height (minimum 1060px for balanced landscape N10 fit)
+  var curY = 82; // Top frame + header banner
+  curY += 64;    // Header bar height
+  if (titleLines.length > 0) {
+    curY += 26 + titleLines.length * titleLineH + 28;
+  } else {
+    curY += 24;
+  }
+  for (var b = 0; b < blocks.length; b++) {
+    if (blocks[b].blank) {
+      curY += blankGap;
+    } else {
+      curY += blocks[b].lines.length * lineH + paraGap;
+    }
+  }
+  curY += 86; // Footer space
+  var H = Math.max(1060, Math.min(4200, curY));
+
+  cvs.width = W;
+  cvs.height = H;
+  ctx = cvs.getContext("2d");
+
+  // 1. Crisp Pure White Paper + Zelda Storybook Double Frame
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  // 2. Top Letterhead Meta Strip
+  var now = new Date();
+  var timeTag = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  ctx.fillStyle = "#000000";
+  ctx.font = "900 28px " + fontStack;
+  ctx.textBaseline = "top";
+  ctx.fillText("▲ " + cname + "的通知信笺", PAD_X, 66);
+
+  var metaRight = "来自：" + curRole + "  ·  " + targetDate + " " + timeTag;
+  ctx.font = "800 25px " + fontStack;
+  var mrW = ctx.measureText(metaRight).width;
+  ctx.fillText(metaRight, W - PAD_X - mrW, 69);
+
+  // Header divider line
+  ctx.beginPath();
+  ctx.lineWidth = 3;
+  ctx.moveTo(PAD_X, 112);
+  ctx.lineTo(W - PAD_X, 112);
+  ctx.stroke();
+
+  var y = 142;
+
+  // 3. Optional Bold Title
+  if (titleLines.length > 0) {
+    ctx.font = "900 " + titlePx + "px " + fontStack;
+    ctx.fillStyle = "#000000";
+    for (var tIdx = 0; tIdx < titleLines.length; tIdx++) {
+      ctx.fillText(titleLines[tIdx], PAD_X, y);
+      y += titleLineH;
+    }
+    y += 12;
+    ctx.save();
+    ctx.setLineDash([10, 8]);
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(PAD_X, y);
+    ctx.lineTo(W - PAD_X, y);
+    ctx.stroke();
+    ctx.restore();
+    y += 28;
+  } else {
+    y += 10;
+  }
+
+  // 4. Multi-Paragraph Body with Subtle Ruled Reading Rhythm & Crisp Pure Black Ink
+  ctx.font = "700 " + fontPx + "px " + fontStack;
+  ctx.fillStyle = rawBody ? "#000000" : "#666666";
+
+  for (var k = 0; k < blocks.length; k++) {
+    var blk = blocks[k];
+    if (blk.blank) {
+      y += blankGap;
+      continue;
+    }
+    if (blk.prefix) {
+      ctx.fillText(blk.prefix, PAD_X, y);
+    }
+    for (var l = 0; l < blk.lines.length; l++) {
+      var xPos = PAD_X + (blk.prefix ? blk.prefixW : (l === 0 ? blk.firstIndentW : 0));
+      ctx.fillText(blk.lines[l], xPos, y);
+      y += lineH;
+      if (y > H - 84) break;
+    }
+    y += paraGap;
+    if (y > H - 84) break;
+  }
+
+  // 5. Subtle Bottom Guide Note
+  ctx.fillStyle = "#333333";
+  ctx.font = "700 22px " + fontStack;
+  var foot = "❖ N10 已自动开启手写笔涂鸦，可直接拿笔在上方文字上打钩或划重点";
+  ctx.fillText(foot, PAD_X, H - 72);
+}
+
+async function sendTextNotice() {
+  if (!curPin) return;
+  var title = (document.getElementById("txtNoticeTitle").value || "").trim();
+  var bodyText = (document.getElementById("txtNoticeBody").value || "").replace(/\r\n/g, "\n").trim();
+  if (!title && !bodyText) return;
+
+  var btn = document.getElementById("sendTextBtn");
+  var targetDate = document.getElementById("photoTargetDate").value || todayYMD;
+  btn.disabled = true;
+  btn.textContent = "正在排版并投递到 N10...";
+
+  try {
+    renderTextNoticeCanvas();
+    var cvs = document.getElementById("textCardCanvas");
+    var summaryNote = title
+      ? ("文字通知：" + title)
+      : ("文字通知：" + (bodyText.split("\n")[0] || "").slice(0, 56));
+
+    var resp = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-n10-pin": curPin },
+      body: JSON.stringify({
+        msg_type: "text",
+        title: title,
+        body_text: bodyText,
+        note: summaryNote,
+        sender: curRole,
+        msg_date: targetDate,
+        image_base64: cvs.toDataURL("image/jpeg", 0.88),
+        mime_type: "image/jpeg",
+        width: cvs.width,
+        height: cvs.height
+      })
+    });
+    var res = await resp.json();
+    if (!resp.ok || !res.ok) throw new Error(res.error || "发送失败");
+
+    showToast("文字通知投递成功！齐伊苒的 N10 约 1 分钟内自动全屏弹出！");
+    document.getElementById("txtNoticeTitle").value = "";
+    document.getElementById("txtNoticeBody").value = "";
+    onTextComposerInput();
+    photoFilterDate = targetDate;
+    document.getElementById("histFilterDate").value = targetDate;
+    await syncAll(false);
+  } catch (e) {
+    showToast("发送失败：" + e.message, true);
+    btn.disabled = false;
+  } finally {
+    btn.textContent = "▲ 投递文字通知到齐伊苒的 N10";
+  }
+}
+
+function loadTextNoticeIntoComposer(msg) {
+  setComposeMode("text");
+  document.getElementById("txtNoticeTitle").value = msg.title || "";
+  document.getElementById("txtNoticeBody").value = msg.body_text || msg.note || "";
+  onTextComposerInput();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast("已载入上方文字编辑器，修改后即可重新投递");
+}
+
 var rawImg = null, rotDeg = 0, filterMode = "doc";
 function fillNote(txt) { document.getElementById("noteInput").value = txt; }
 function handleFileSelect(ev) { var f = ev.target.files && ev.target.files[0]; if (f) loadImageFile(f); }
@@ -1921,6 +2494,7 @@ function loadImageFile(file) {
     var img = new Image();
     img.onload = function() {
       rawImg = img; rotDeg = 0;
+      setComposeMode("image");
       document.getElementById("previewArea").style.display = "block";
       document.getElementById("sendBtn").disabled = false;
       switchPane(2);
@@ -2046,25 +2620,58 @@ function renderPhotoHistory() {
   var filtered = photoFilterDate === "ALL" ? allList : allList.filter(function(m) { return msgDateOf(m) === photoFilterDate; });
   var box = document.getElementById("histList");
   if (!filtered.length) {
-    var tip = photoFilterDate === todayYMD ? "今天（" + todayYMD + "）还没有收到通知图片和信息" : ("该日期（" + photoFilterDate + "）没有通知图片记录");
-    box.innerHTML = "<div style='padding:14px 4px;color:var(--sub);'>" + tip + "（可点击上方其它有图片的日期查看）</div>";
+    var tip = photoFilterDate === todayYMD ? "今天（" + todayYMD + "）还没有投递过文字或图片通知" : ("该日期（" + photoFilterDate + "）没有通知记录");
+    box.innerHTML = "<div style='padding:14px 4px;color:var(--sub);'>" + tip + "（可点击上方其它有通知的日期查看）</div>";
     return;
   }
   box.innerHTML = "";
   filtered.forEach(function(m) {
+    var isTxt = (m.msg_type === "text") || Boolean(m.body_text);
     var row = document.createElement("div"); row.className = "hist-item";
-    row.innerHTML = "<img class='hist-thumb' src='" + m.image_url + "' alt='thumb' onclick='window.open(this.src)' style='cursor:pointer;' />" +
+
+    var thumbHtml = m.image_url
+      ? ("<img class='hist-thumb' src='" + m.image_url + "' alt='thumb' onclick='window.open(this.src)' style='cursor:pointer;' />")
+      : ("<div class='hist-thumb' style='display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--emerald);background:var(--emerald-soft);'>文</div>");
+
+    var typeBadge = isTxt
+      ? "<span class='badge once' style='margin-right:5px;'>文字通知</span>"
+      : "<span class='badge recur' style='margin-right:5px;'>图片通知</span>";
+
+    var headTitle = isTxt
+      ? (m.title ? escapeHtml(m.title) : "文字通知（无标题）")
+      : escapeHtml(m.note || "（无附加文字，仅图片通知）");
+
+    var snippetHtml = (isTxt && m.body_text)
+      ? ("<div class='hist-body-snippet' onclick='this.classList.toggle(\"expanded\")' title='点击展开/收起全文' style='cursor:pointer;'>" + escapeHtml(m.body_text) + "</div>")
+      : "";
+
+    row.innerHTML = thumbHtml +
       "<div style='flex:1;min-width:0;'>" +
-        "<div style='font-size:14.5px;font-weight:800;color:var(--ink);'>" + escapeHtml(m.note || "（无附加文字，仅图片通知）") + "</div>" +
-        "<div style='font-size:12px;color:var(--sub);margin-top:3px;'><span class='badge recur'>日期：" + msgDateOf(m) + "</span> [" + escapeHtml(m.sender) + "] 发送于 " + fmtTime(m.created_at) + "</div>" +
+        "<div style='font-size:14.5px;font-weight:800;color:var(--ink);'>" + typeBadge + headTitle + "</div>" +
+        snippetHtml +
+        "<div style='font-size:12px;color:var(--sub);margin-top:5px;'><span class='badge'>日期：" + msgDateOf(m) + "</span> [" + escapeHtml(m.sender) + "] 发送于 " + fmtTime(m.created_at) + "</div>" +
       "</div>";
+
+    var actWrap = document.createElement("div");
+    actWrap.style.cssText = "display:flex;flex-direction:column;gap:5px;flex-shrink:0;";
+
+    if (isTxt) {
+      var reuseBtn = document.createElement("button");
+      reuseBtn.className = "btn-sm";
+      reuseBtn.textContent = "重编";
+      reuseBtn.onclick = function() { loadTextNoticeIntoComposer(m); };
+      actWrap.appendChild(reuseBtn);
+    }
+
     var del = document.createElement("button"); del.className = "btn-sm danger"; del.textContent = "撤回";
     del.onclick = async function() {
-      if (!confirm("确定撤回删除这张图片吗？")) return;
+      if (!confirm("确定撤回删除这条通知吗？")) return;
       await fetch(API_URL + "?id=" + m.id, { method: "DELETE", headers: { "x-n10-pin": curPin } });
       showToast("已撤回"); syncAll(false);
     };
-    row.appendChild(del); box.appendChild(row);
+    actWrap.appendChild(del);
+    row.appendChild(actWrap);
+    box.appendChild(row);
   });
 }
 
@@ -2083,8 +2690,25 @@ function renderEverything() {
 }
 
 document.getElementById("pinInput").addEventListener("keydown", function(e) { if (e.key === "Enter") verifyAndEnter(); });
+document.getElementById("txtNoticeBody").addEventListener("keydown", function(e) {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !document.getElementById("sendTextBtn").disabled) {
+    e.preventDefault();
+    sendTextNotice();
+  }
+});
 document.addEventListener("visibilitychange", function() { if (!document.hidden && curPin) syncAll(false); });
 setInterval(function() { if (!document.hidden && curPin) syncAll(false); }, 45000);
+
+(function initTextComposerState() {
+  var b = document.getElementById("btnFirstIndent");
+  if (b) b.className = "mini-tool" + (textFirstIndent ? " on" : "");
+  ["lg", "md", "sm"].forEach(function(k) {
+    var sb = document.getElementById("tfs-" + k);
+    if (sb) sb.className = "chip" + (k === textCardFontScale ? " active" : "");
+  });
+  setComposeMode(composeMode);
+  onTextComposerInput();
+})();
 
 boot();
 </script>
