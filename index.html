@@ -337,10 +337,10 @@
   table.rep-tbl th, table.rep-tbl td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; }
   table.rep-tbl th { font-weight: 900; color: var(--emerald-dark); background: #f8f1de; position: sticky; top: 0; }
 
-  /* ===== TAB 2: Text & Photo Notification Composer + Manager ===== */
+  /* ===== TAB 2: Text, Photo & E-Book Delivery Composer + Manager ===== */
   .compose-switch {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     background: #f2ead4;
     padding: 5px;
@@ -352,16 +352,81 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     border: 1.5px solid transparent;
     background: transparent;
     color: #46574e;
-    padding: 10px 8px;
+    padding: 10px 6px;
     border-radius: 10px;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 900;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.14s ease;
+  }
+  @media (max-width: 420px) {
+    .c-mode-btn { font-size: 12.8px; gap: 4px; padding: 9px 4px; }
+  }
+  .ebook-staged-box {
+    background: #f9f4e6;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 13px;
+    padding: 12px 13px;
+    margin-top: 12px;
+  }
+  .ebook-prog-wrap {
+    display: none;
+    margin-top: 11px;
+    background: #efe7d2;
+    border-radius: 999px;
+    height: 11px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+  }
+  .ebook-prog-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--emerald) 0%, #2da063 100%);
+    transition: width 0.12s linear;
+  }
+  .ebook-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ebook-row:last-child { border-bottom: none; }
+  .ebook-cover-badge {
+    width: 50px;
+    height: 64px;
+    border-radius: 9px;
+    border: 2px solid var(--emerald-dark);
+    background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    color: #fffdf7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 4px 0 0 rgba(255, 248, 220, 0.22), 0 2px 5px rgba(20, 77, 47, 0.14);
+  }
+  .ebook-cover-badge.pdf {
+    background: linear-gradient(160deg, #b45309 0%, #7c2d12 100%);
+    border-color: #7c2d12;
+  }
+  .ebook-cover-badge.mobi {
+    background: linear-gradient(160deg, var(--ocarina) 0%, #1a3f6e 100%);
+    border-color: #1a3f6e;
+  }
+  .ebook-cover-badge .eb-ext {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.24);
   }
   .c-mode-btn.active {
     background: var(--card);
@@ -535,7 +600,7 @@
     <div class="nav-bar" role="tablist" aria-label="家长管家主导航">
       <button class="nav-tab active" data-pane="2" onclick="switchPane(2)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
-        <span>通知投递</span>
+        <span>通知传书</span>
       </button>
       <button class="nav-tab" data-pane="0" onclick="switchPane(0)">
         <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L7 11h10L12 2zm-5.5 10L1.5 21h10l-5-9zm11 0l-5 9h10l-5-9z"/></svg>
@@ -705,27 +770,31 @@
       </div>
     </div>
 
-    <!-- PANE 2: Silky Multi-Paragraph Text & Photo Notification Sender (Default Landing Page!) -->
+    <!-- PANE 2: Silky Multi-Paragraph Text, Photo & E-Book Delivery Center (Default Landing Page!) -->
     <div class="pane active" id="pane-2">
       <div class="card">
         <div class="sec-hdr" style="margin-bottom:10px;">
-          <span class="sec-title">猫头鹰信箱 · 投递通知到齐伊苒的 N10</span>
+          <span class="sec-title">猫头鹰信箱 · 投递通知与电子书到齐伊苒的 N10</span>
         </div>
 
-        <!-- 1-Tap Mode Switcher: Text Notice vs Photo Notice -->
+        <!-- 1-Tap Mode Switcher: Text Notice vs Photo Notice vs E-Book Delivery -->
         <div class="compose-switch" role="tablist">
           <button class="c-mode-btn active" id="cmBtnText" onclick="setComposeMode('text')">
             <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4V4zm0 4h10v2H4V8zm0 4h16v2H4v-2zm0 4h16v2H4v-2zm0 4h12v2H4v-2z"/></svg>
-            <span>发文字通知</span>
+            <span>发文字</span>
           </button>
           <button class="c-mode-btn" id="cmBtnImage" onclick="setComposeMode('image')">
             <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.17L15 3H9L7.17 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
-            <span>发图片 / 拍照</span>
+            <span>发图片</span>
+          </button>
+          <button class="c-mode-btn" id="cmBtnEbook" onclick="setComposeMode('ebook')">
+            <svg class="z-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
+            <span id="cmEbookTabTxt">传电子书</span>
           </button>
         </div>
 
-        <!-- Shared Target Date -->
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <!-- Shared Target Date (Hidden in E-Book mode for zero clutter) -->
+        <div id="noticeTargetDateRow" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
           <span style="font-size:12.5px;font-weight:800;color:#4a3f28;">归属日期（默认今天，N10 自动弹出展示）：</span>
           <input type="date" id="photoTargetDate" class="txt-in" style="width:auto;min-width:155px;padding:6px 10px;font-size:14px;" />
         </div>
@@ -814,9 +883,61 @@
           </div>
           <button class="primary-btn" id="sendBtn" style="margin-top:12px;" disabled onclick="sendPhoto()">▲ 投递图片到齐伊苒的 N10</button>
         </div>
+
+        <!-- MODE C: Zero-Friction E-Book Delivery to Hanvon N10 Native Reader -->
+        <div id="composeEbookPanel" style="display:none;">
+          <input type="file" id="ebookFileInput" multiple accept=".epub,.pdf,.mobi,.azw3,.azw,.txt,.fb2,.djvu,.chm,.doc,.docx,application/epub+zip,application/pdf,text/plain,application/octet-stream" style="display:none;" onchange="handleEbookFileSelect(event)" />
+          <div class="pick-zone" id="ebookDropZone" onclick="document.getElementById('ebookFileInput').click()">
+            <div style="display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:900;color:var(--emerald-dark);">
+              <svg class="z-ico" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
+              <span>点击选择电子书（支持一次选多本 / 拖拽到此）</span>
+            </div>
+            <div style="font-size:12px;color:var(--sub);margin-top:5px;">支持 <b>EPUB · PDF · MOBI · AZW3 · TXT · DOC/DOCX</b>（单本上限 200MB），传到 N10 后伊苒点一下即可直接用汉王原生阅读器打开</div>
+          </div>
+
+          <div id="ebookStagedArea" class="ebook-staged-box" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="font-size:13.5px;font-weight:900;color:var(--emerald-dark);" id="ebookStagedSummary">已选 1 本电子书</span>
+              <button type="button" class="mini-tool" onclick="clearStagedEbooks()">重选</button>
+            </div>
+
+            <div id="ebookSingleTitleRow">
+              <div class="field-lbl" style="margin-top:2px;">书名展示（已自动清理文件名后缀与水印，可微调）：</div>
+              <input type="text" id="ebookTitleInput" class="txt-in" maxlength="120" placeholder="输入在伊苒 N10 书架上展示的书名..." />
+            </div>
+            <div id="ebookMultiFilesList" style="display:none;font-size:12.5px;color:var(--ink);line-height:1.6;padding:4px 2px;"></div>
+
+            <div class="field-lbl" style="margin-top:10px;">给伊苒的一句话导读 / 标签（选填）：</div>
+            <div class="chip-row" style="margin-bottom:7px;">
+              <button type="button" class="chip" onclick="fillEbookNote('课外好书推荐，每天静心读一章')">课外读物</button>
+              <button type="button" class="chip" onclick="fillEbookNote('老师推荐必读书目')">老师必读</button>
+              <button type="button" class="chip" onclick="fillEbookNote('英语分级读本')">英语读本</button>
+              <button type="button" class="chip" onclick="fillEbookNote('趣味科普与故事')">科普故事</button>
+            </div>
+            <input type="text" id="ebookNoteInput" class="txt-in" maxlength="120" placeholder="选填，例如：每天睡前读 20 分钟（不填也可直接投送）..." />
+
+            <div class="ebook-prog-wrap" id="ebookProgWrap">
+              <div class="ebook-prog-bar" id="ebookProgBar"></div>
+            </div>
+            <div id="ebookProgText" style="display:none;font-size:12px;font-weight:800;color:var(--emerald-dark);margin-top:5px;text-align:center;"></div>
+          </div>
+
+          <button class="primary-btn" id="sendEbookBtn" style="margin-top:12px;" disabled onclick="sendStagedEbooks()">▲ 投送到齐伊苒的 N10 书架</button>
+        </div>
       </div>
 
-      <div class="card">
+      <!-- E-Book Bookshelf Management Card (Shown right above or alongside history when in ebook mode, and always updated) -->
+      <div class="card" id="ebookShelfCard" style="display:none;">
+        <div class="sec-hdr">
+          <div>
+            <span class="sec-title">齐伊苒的 N10 传送书架 <span class="badge once" id="ebookCountBadge">0 本</span></span>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px;">伊苒在 N10「书架」点击任意一本书，即自动调用汉王原生阅读器打开（支持原笔迹批注与阅读进度记忆）</div>
+          </div>
+        </div>
+        <div id="ebookShelfList" style="font-size:13px;color:var(--sub);">书架还没有传送过电子书，在上方选一本书投送吧</div>
+      </div>
+
+      <div class="card" id="noticeHistoryCard">
         <div class="sec-hdr">
           <div>
             <span class="sec-title">按日期查看已投递的文字与图片通知（默认今天）</span>
@@ -1017,6 +1138,7 @@ var calMonth = new Date().getMonth() + 1;
 
 var state = {
   messages: [],
+  ebooks: [],
   tasks: [],
   task_catalog: {},
   completionsList: [],
@@ -1158,12 +1280,13 @@ async function syncAll(manual) {
       return false;
     }
     state.messages = data.messages || [];
+    state.ebooks = data.ebooks || [];
     applyPlannerSnapshot(data.planner);
     renderEverything();
     var now = new Date();
     document.getElementById("syncStatusText").textContent =
       "齐伊苒的小计划 · 已同步 " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-    if (manual) showToast("已同步最新计划、心之容器、课表与通知图片");
+    if (manual) showToast("已同步最新计划、书架、课表与通知");
     return true;
   } catch (e) {
     showToast("网络同步失败：" + e.message, true);
@@ -2078,15 +2201,24 @@ var textFirstIndent = localStorage.getItem("n10_txt_first_indent") === "1";
 var textPreviewOpen = true;
 
 function setComposeMode(mode) {
-  composeMode = (mode === "image") ? "image" : "text";
+  composeMode = (mode === "image" || mode === "ebook") ? mode : "text";
   localStorage.setItem("n10_compose_mode_v2", composeMode);
-  var bt = document.getElementById("cmBtnText"), bi = document.getElementById("cmBtnImage");
-  var pt = document.getElementById("composeTextPanel"), pi = document.getElementById("composeImagePanel");
+  var bt = document.getElementById("cmBtnText"), bi = document.getElementById("cmBtnImage"), be = document.getElementById("cmBtnEbook");
+  var pt = document.getElementById("composeTextPanel"), pi = document.getElementById("composeImagePanel"), pe = document.getElementById("composeEbookPanel");
+  var dateRow = document.getElementById("noticeTargetDateRow");
+  var shelfCard = document.getElementById("ebookShelfCard");
+  var histCard = document.getElementById("noticeHistoryCard");
   if (bt) bt.className = "c-mode-btn" + (composeMode === "text" ? " active" : "");
   if (bi) bi.className = "c-mode-btn" + (composeMode === "image" ? " active" : "");
+  if (be) be.className = "c-mode-btn" + (composeMode === "ebook" ? " active" : "");
   if (pt) pt.style.display = composeMode === "text" ? "block" : "none";
   if (pi) pi.style.display = composeMode === "image" ? "block" : "none";
+  if (pe) pe.style.display = composeMode === "ebook" ? "block" : "none";
+  if (dateRow) dateRow.style.display = composeMode === "ebook" ? "none" : "flex";
+  if (shelfCard) shelfCard.style.display = (composeMode === "ebook" || (state.ebooks && state.ebooks.length > 0)) ? "block" : "none";
+  if (histCard) histCard.style.display = composeMode === "ebook" ? "none" : "block";
   if (composeMode === "text") renderTextNoticeCanvas();
+  if (composeMode === "ebook") renderEbookShelf();
 }
 
 function pickTextTitlePreset(t) {
@@ -2527,7 +2659,318 @@ dz.addEventListener("dragover", function(e) { e.preventDefault(); dz.classList.a
 dz.addEventListener("dragleave", function() { dz.classList.remove("drag"); });
 dz.addEventListener("drop", function(e) {
   e.preventDefault(); dz.classList.remove("drag");
-  if (e.dataTransfer.files && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    var f0 = e.dataTransfer.files[0];
+    if (isSupportedEbookFileName(f0.name)) { stageEbookFiles(e.dataTransfer.files); return; }
+    loadImageFile(f0);
+  }
+});
+
+/* ====== Zero-Friction E-Book Delivery & Shelf Manager ====== */
+var ALLOWED_BOOK_EXT_RE = /\.(epub|pdf|txt|mobi|azw3|azw|fb2|djvu|chm|doc|docx|html|htm)$/i;
+var stagedEbookFiles = [];
+var ebookUploading = false;
+
+function isSupportedEbookFileName(name) {
+  return ALLOWED_BOOK_EXT_RE.test(String(name || "").trim());
+}
+
+function fmtFileSize(bytes) {
+  var b = Math.max(0, Number(bytes || 0));
+  if (b < 1024) return b + " B";
+  if (b < 1024 * 1024) return (b / 1024).toFixed(b < 10240 ? 1 : 0) + " KB";
+  return (b / (1024 * 1024)).toFixed(b < 10 * 1024 * 1024 ? 1 : 1) + " MB";
+}
+
+function cleanBookTitleFromFileName(rawName) {
+  var s = String(rawName || "").trim();
+  s = s.replace(ALLOWED_BOOK_EXT_RE, "");
+  // Strip common download site watermarks like "(z-library.sk, 1lib.sk, z-lib.sk)" or "[z-lib.org]"
+  s = s.replace(/\s*[\(\[（【][^)\]）】]*(?:z-lib|z-library|1lib|libgen|annas-archive|sobooks)[^)\]）】]*[\)\]）】]/gi, "");
+  s = s.replace(/\s*\(z-[^)]*$/gi, "");
+  s = s.replace(/[_\s]+/g, " ").trim();
+  return s || "未命名电子书";
+}
+
+function fillEbookNote(txt) {
+  var el = document.getElementById("ebookNoteInput");
+  if (!el) return;
+  el.value = (el.value.trim() === txt) ? "" : txt;
+}
+
+function handleEbookFileSelect(ev) {
+  if (ev.target.files && ev.target.files.length > 0) {
+    stageEbookFiles(ev.target.files);
+  }
+}
+
+function stageEbookFiles(fileList) {
+  if (ebookUploading) return;
+  var valid = [];
+  var rejected = [];
+  for (var i = 0; i < fileList.length; i++) {
+    var f = fileList[i];
+    if (!isSupportedEbookFileName(f.name)) {
+      rejected.push(f.name);
+    } else if (f.size > 200 * 1024 * 1024) {
+      showToast("《" + f.name + "》超过 200MB 上限", true);
+    } else if (f.size > 0) {
+      valid.push(f);
+    }
+  }
+  if (rejected.length > 0 && valid.length === 0) {
+    showToast("不支持的文件格式（请选择 EPUB / PDF / MOBI / AZW3 / TXT / DOC 等电子书）", true);
+    return;
+  }
+  if (valid.length === 0) return;
+
+  stagedEbookFiles = valid;
+  switchPane(2);
+  setComposeMode("ebook");
+
+  var area = document.getElementById("ebookStagedArea");
+  var sumEl = document.getElementById("ebookStagedSummary");
+  var singleRow = document.getElementById("ebookSingleTitleRow");
+  var titleIn = document.getElementById("ebookTitleInput");
+  var multiBox = document.getElementById("ebookMultiFilesList");
+  var sendB = document.getElementById("sendEbookBtn");
+
+  area.style.display = "block";
+  sendB.disabled = false;
+
+  var totalBytes = 0;
+  valid.forEach(function(f) { totalBytes += f.size; });
+
+  if (valid.length === 1) {
+    var f0 = valid[0];
+    var ext0 = (f0.name.split(".").pop() || "").toUpperCase();
+    sumEl.textContent = "已就绪：" + ext0 + " · " + fmtFileSize(f0.size);
+    singleRow.style.display = "block";
+    multiBox.style.display = "none";
+    titleIn.value = cleanBookTitleFromFileName(f0.name);
+    sendB.textContent = "▲ 投送到齐伊苒的 N10 书架";
+  } else {
+    sumEl.textContent = "已选 " + valid.length + " 本电子书 · 共 " + fmtFileSize(totalBytes);
+    singleRow.style.display = "none";
+    multiBox.style.display = "block";
+    multiBox.innerHTML = valid.map(function(f, idx) {
+      var ext = (f.name.split(".").pop() || "").toUpperCase();
+      return "<div>" + (idx + 1) + ". <b>" + escapeHtml(cleanBookTitleFromFileName(f.name)) + "</b> <span class='badge'>" + escapeHtml(ext + " · " + fmtFileSize(f.size)) + "</span></div>";
+    }).join("");
+    sendB.textContent = "▲ 一键连传 " + valid.length + " 本电子书到 N10 书架";
+  }
+}
+
+function clearStagedEbooks() {
+  if (ebookUploading) return;
+  stagedEbookFiles = [];
+  var fi = document.getElementById("ebookFileInput");
+  if (fi) fi.value = "";
+  document.getElementById("ebookStagedArea").style.display = "none";
+  document.getElementById("ebookProgWrap").style.display = "none";
+  document.getElementById("ebookProgText").style.display = "none";
+  var sb = document.getElementById("sendEbookBtn");
+  sb.disabled = true;
+  sb.textContent = "▲ 投送到齐伊苒的 N10 书架";
+}
+
+function uploadBlobWithProgress(signedUrl, blob, contentType, onProgress) {
+  return new Promise(function(resolve, reject) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("PUT", signedUrl, true);
+    xhr.setRequestHeader("Content-Type", contentType || "application/octet-stream");
+    xhr.upload.onprogress = function(ev) {
+      if (ev.lengthComputable && onProgress) onProgress(ev.loaded, ev.total);
+    };
+    xhr.onload = function() {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new Error("云端存储上传失败 (HTTP " + xhr.status + ")"));
+    };
+    xhr.onerror = function() { reject(new Error("网络中断，上传未完成")); };
+    xhr.send(blob);
+  });
+}
+
+async function sendStagedEbooks() {
+  if (!curPin || !stagedEbookFiles.length || ebookUploading) return;
+  ebookUploading = true;
+  var btn = document.getElementById("sendEbookBtn");
+  var pWrap = document.getElementById("ebookProgWrap");
+  var pBar = document.getElementById("ebookProgBar");
+  var pTxt = document.getElementById("ebookProgText");
+  var noteVal = (document.getElementById("ebookNoteInput").value || "").trim();
+  var singleCustomTitle = (document.getElementById("ebookTitleInput").value || "").trim();
+
+  btn.disabled = true;
+  pWrap.style.display = "block";
+  pTxt.style.display = "block";
+  pBar.style.width = "2%";
+
+  var files = stagedEbookFiles.slice();
+  var sentCount = 0;
+
+  try {
+    for (var fIdx = 0; fIdx < files.length; fIdx++) {
+      var file = files[fIdx];
+      var bookTitle = (files.length === 1 && singleCustomTitle)
+        ? singleCustomTitle
+        : cleanBookTitleFromFileName(file.name);
+      var prefixLbl = files.length > 1 ? ("第 " + (fIdx + 1) + "/" + files.length + " 本《" + bookTitle.slice(0, 14) + "》") : ("《" + bookTitle.slice(0, 18) + "》");
+
+      pTxt.textContent = "正在准备上传 " + prefixLbl + "...";
+      btn.textContent = "正在投送 (" + (fIdx + 1) + "/" + files.length + ")...";
+
+      // 1. Request signed upload URL(s)
+      var prepResp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-n10-pin": curPin },
+        body: JSON.stringify({
+          action: "prepare_ebook_upload",
+          file_name: file.name,
+          file_size: file.size
+        })
+      });
+      var prep = await prepResp.json();
+      if (!prepResp.ok || !prep.ok) throw new Error(prep.error || "获取上传通道失败");
+
+      var parts = prep.parts || [];
+      var chunkBytes = Number(prep.chunk_bytes || (45 * 1024 * 1024));
+      var uploadedPaths = [];
+
+      // 2. Stream binary slice(s) directly to Supabase Storage with live progress
+      for (var p = 0; p < parts.length; p++) {
+        var start = p * chunkBytes;
+        var end = Math.min(file.size, start + chunkBytes);
+        var sliceBlob = parts.length === 1 ? file : file.slice(start, end);
+        var cType = parts.length === 1 ? (file.type || "application/octet-stream") : "application/octet-stream";
+
+        await uploadBlobWithProgress(parts[p].signed_url, sliceBlob, cType, function(loaded) {
+          var bookLoaded = start + loaded;
+          var overallPct = Math.min(99, Math.round(((fIdx + (bookLoaded / Math.max(1, file.size))) / files.length) * 100));
+          pBar.style.width = overallPct + "%";
+          pTxt.textContent = "正在传送 " + prefixLbl + " · " + overallPct + "% (" + fmtFileSize(bookLoaded) + " / " + fmtFileSize(file.size) + ")";
+        });
+        uploadedPaths.push(parts[p].storage_path);
+      }
+
+      // 3. Commit book record to bookshelf
+      pTxt.textContent = "正在写入伊苒的 N10 书架...";
+      var commitResp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-n10-pin": curPin },
+        body: JSON.stringify({
+          action: "commit_ebook",
+          title: bookTitle,
+          file_name: bookTitle + "." + prep.file_ext,
+          file_ext: prep.file_ext,
+          file_size: file.size,
+          storage_paths: uploadedPaths,
+          note: noteVal,
+          sender: curRole
+        })
+      });
+      var commitRes = await commitResp.json();
+      if (!commitResp.ok || !commitRes.ok) throw new Error(commitRes.error || "写入书架失败");
+      sentCount++;
+    }
+
+    pBar.style.width = "100%";
+    ebookUploading = false;
+    document.getElementById("ebookNoteInput").value = "";
+    clearStagedEbooks();
+    showToast("已成功投送 " + sentCount + " 本电子书！齐伊苒在 N10 点开「书架」即可用汉王阅读器阅读！");
+    await syncAll(false);
+  } catch (e) {
+    ebookUploading = false;
+    btn.disabled = false;
+    btn.textContent = "▲ 重新投送到齐伊苒的 N10 书架";
+    showToast("投送失败：" + e.message, true);
+  }
+}
+
+function renderEbookShelf() {
+  var list = state.ebooks || [];
+  var tabTxt = document.getElementById("cmEbookTabTxt");
+  if (tabTxt) tabTxt.textContent = list.length > 0 ? ("传电子书(" + list.length + ")") : "传电子书";
+
+  var cntBadge = document.getElementById("ebookCountBadge");
+  if (cntBadge) cntBadge.textContent = list.length + " 本";
+
+  var shelfCard = document.getElementById("ebookShelfCard");
+  if (shelfCard) {
+    shelfCard.style.display = (composeMode === "ebook" || list.length > 0) ? "block" : "none";
+  }
+
+  var box = document.getElementById("ebookShelfList");
+  if (!box) return;
+  if (!list.length) {
+    box.innerHTML = "<div style='padding:12px 4px;color:var(--sub);'>书架还没有传送过电子书，点击上方「传电子书」选一本 EPUB 或 PDF 投送给伊苒吧</div>";
+    return;
+  }
+
+  box.innerHTML = "";
+  list.forEach(function(b) {
+    var ext = String(b.file_ext || "epub").toLowerCase();
+    var coverCls = "ebook-cover-badge" + (ext === "pdf" ? " pdf" : ((ext === "mobi" || ext === "azw3" || ext === "azw") ? " mobi" : ""));
+    var row = document.createElement("div");
+    row.className = "ebook-row";
+
+    var readTag = (b.open_count > 0 && b.last_opened_at)
+      ? ("<span class='badge done-who'>✓ 伊苒已读 · 最近打开 " + fmtTime(b.last_opened_at) + "</span>")
+      : "<span class='badge once'>已送达书架 · 待阅读</span>";
+
+    var noteHtml = b.note
+      ? ("<div style='font-size:12.5px;color:var(--emerald-dark);margin-top:4px;font-weight:700;'>❝ " + escapeHtml(b.note) + "</div>")
+      : "";
+
+    row.innerHTML =
+      "<div class='" + coverCls + "'>" +
+        "<svg class='z-ico' style='width:20px;height:20px;color:#fffdf7;' viewBox='0 0 24 24' fill='currentColor'><path d='M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z'/></svg>" +
+        "<span class='eb-ext'>" + escapeHtml(ext.toUpperCase()) + "</span>" +
+      "</div>" +
+      "<div style='flex:1;min-width:0;'>" +
+        "<div style='font-size:15px;font-weight:900;color:var(--ink);word-break:break-word;'>" + escapeHtml(b.title) + "</div>" +
+        noteHtml +
+        "<div style='font-size:12px;color:var(--sub);margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>" +
+          readTag +
+          "<span class='badge'>" + escapeHtml(fmtFileSize(b.file_size)) + "</span>" +
+          "<span>[" + escapeHtml(b.sender || "爸妈") + "] " + fmtTime(b.created_at) + "</span>" +
+        "</div>" +
+      "</div>";
+
+    var delBtn = document.createElement("button");
+    delBtn.className = "btn-sm danger";
+    delBtn.style.flexShrink = "0";
+    delBtn.textContent = "移除";
+    delBtn.onclick = async function() {
+      if (!confirm("确定从云端与 N10 传送书架移除《" + b.title + "》吗？")) return;
+      await fetch(API_URL + "?ebook_id=" + b.id, { method: "DELETE", headers: { "x-n10-pin": curPin } });
+      showToast("已从传送书架移除《" + b.title + "》");
+      syncAll(false);
+    };
+    row.appendChild(delBtn);
+    box.appendChild(row);
+  });
+}
+
+var edz = document.getElementById("ebookDropZone");
+if (edz) {
+  edz.addEventListener("dragover", function(e) { e.preventDefault(); edz.classList.add("drag"); });
+  edz.addEventListener("dragleave", function() { edz.classList.remove("drag"); });
+  edz.addEventListener("drop", function(e) {
+    e.preventDefault(); edz.classList.remove("drag");
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) stageEbookFiles(e.dataTransfer.files);
+  });
+}
+window.addEventListener("dragover", function(e) { e.preventDefault(); });
+window.addEventListener("drop", function(e) {
+  if (e.defaultPrevented) return;
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+    if (isSupportedEbookFileName(e.dataTransfer.files[0].name)) {
+      e.preventDefault();
+      stageEbookFiles(e.dataTransfer.files);
+    }
+  }
 });
 function setFilter(mode) {
   filterMode = mode;
@@ -2693,6 +3136,7 @@ function renderEverything() {
   renderDayTasks();
   renderReports();
   renderPhotoHistory();
+  renderEbookShelf();
   renderTimetableEditor();
   renderProfileSettings();
 }
